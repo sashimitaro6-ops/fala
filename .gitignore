@@ -3,4 +3,6 @@ dist
 dev-dist
 .DS_Store
 *.local
-.claude
+# .claude はローカル設定（Macのパスを含む）とレビューのログ・スクショなので除外。スキルだけ共有する
+.claude/*
+!.claude/skills/
