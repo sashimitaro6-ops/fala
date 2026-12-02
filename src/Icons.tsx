@@ -116,3 +116,20 @@ export function BackIcon(props: SVGAttributes<SVGSVGElement>) {
     </Svg>
   );
 }
+
+export function MicIcon(props: SVGAttributes<SVGSVGElement>) {
+  return (
+    <Svg {...props}>
+      <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+    </Svg>
+  );
+}
+
+export function PlayIcon(props: SVGAttributes<SVGSVGElement>) {
+  return (
+    <Svg {...props}>
+      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+    </Svg>
+  );
+}

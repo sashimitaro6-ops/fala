@@ -626,3 +626,65 @@ select {
 .remind b { font-size: 1.05rem; color: var(--danger); }
 .remind-go { font-weight: 700; color: var(--accent); }
 .link-btn.off { color: var(--disabled-fg); background: var(--disabled-bg); }
+
+/* ===== 録音の聞き比べ ===== */
+.record-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rec-btn {
+  min-height: 64px; border-radius: 14px; border: 1px solid var(--line); background: var(--card);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-weight: 700; font-size: clamp(13px, 0.85rem, 17px); color: var(--accent); white-space: nowrap;
+}
+.rec-btn svg { width: 24px; height: 24px; }
+.rec-btn:disabled { color: var(--disabled-fg); background: var(--disabled-bg); }
+.rec-btn.mic { color: var(--danger); }
+.rec-btn.mic.on { background: var(--danger); color: #fff; border-color: var(--danger); }
+@media (prefers-color-scheme: dark) { .rec-btn.mic.on { color: #000; } }
+.rec-live { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--danger); margin: 10px 0 0; }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
+.btn-text.small { min-height: 44px; font-size: 0.9rem; margin-top: 4px; }
+
+/* ===== ミニ会話 ===== */
+.dialogue-title { font-size: 1.1rem; }
+.dialogue-head { flex: 1; font-size: 1rem; font-weight: 800; margin: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ja-toggle { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.9rem; min-height: 44px; padding: 0 4px; }
+.ja-toggle input { width: 22px; height: 22px; min-height: 0; padding: 0; accent-color: var(--accent); }
+.chat { gap: 12px; padding: 8px 0 16px; }
+.bubble-row { display: flex; flex-direction: column; max-width: 88%; }
+.bubble-row.them { align-self: flex-start; }
+.bubble-row.me { align-self: flex-end; align-items: flex-end; }
+.who { font-size: 0.75rem; font-weight: 700; color: var(--fg-2); margin: 0 6px 2px; }
+.bubble {
+  position: relative; padding: 12px 44px 12px 14px; border-radius: 18px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.bubble-row.them .bubble { border-top-left-radius: 6px; }
+.bubble-row.me .bubble { border-top-right-radius: 6px; background: var(--accent-soft); border-color: transparent; }
+.bubble .pt { font-size: 1.2rem; margin: 0; overflow-wrap: anywhere; }
+.bubble .ja { font-size: 0.9rem; margin: 4px 0 0; }
+.bubble .prompt-small { color: var(--fg); font-weight: 700; margin: 0; }
+.bubble .verdict { font-size: 0.95rem; margin: 6px 0 0; }
+.bubble-play { position: absolute; top: 2px; right: 0; color: var(--accent); }
+.start-dialogue { margin: 24px 0; }
+.dialogue-end { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.dialogue-end b { font-size: 1.2rem; }
+
+/* ===== 予習 ===== */
+.topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.topic-btn {
+  min-height: 76px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 10px 14px; text-align: left;
+}
+.topic-btn b { font-size: 1rem; }
+.topic-btn small { font-size: 0.8rem; color: var(--fg-2); }
+.family-peek { margin-top: 16px; }
+.family-peek summary { font-weight: 700; min-height: 32px; cursor: pointer; }
+.notes-text { white-space: pre-wrap; line-height: 1.7; margin: 8px 0 0; }
+.timer { font-size: 1rem; }
+.timer.over { color: var(--danger); }
+.time-up { font-weight: 700; color: var(--danger); margin: 0 0 10px; }
+.btn-text.left { text-align: left; width: 100%; }
+.home-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.home-link { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 16px; min-height: 72px; text-align: left; }
+.home-link b { font-size: 1rem; }
+.home-link small { font-size: 0.8rem; font-weight: 600; color: var(--fg-2); }

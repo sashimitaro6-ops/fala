@@ -12,8 +12,11 @@ import { applyResult } from '../lib/srs';
 import { CloseIcon, SpeakerIcon } from '../Icons';
 import { PtText, speakable } from '../components/PtText';
 import { RateButtons } from '../RateButtons';
-import { buildPlan, listeningChoices, shuffle } from './plan';
+import { buildPlan, listeningChoices, shuffle, type Plan } from './plan';
 import { Finish, type SessionStats } from './Finish';
+import { isRecordingSupported } from '../lib/recorder';
+import { RecordPanel } from '../components/RecordPanel';
+import { recordedIds } from '../lib/recordings';
 import { memoAsPhrase, memos } from '../data/memos';
 import { sessionActive } from '../lib/appState';
 
@@ -22,9 +25,9 @@ const TIME_LIMIT_SEC = 10 * 60;
 /** 同じ回の出し直しは2回まで（終わらなくなるのを防ぐ） */
 const MAX_REPEAT = 2;
 
-type Phase = 'review' | 'new' | 'listen';
+type Phase = 'review' | 'new' | 'listen' | 'compare';
 interface Task {
-  kind: 'speak' | 'verb' | 'listen';
+  kind: 'speak' | 'verb' | 'listen' | 'compare';
   id: string;
   phase: Phase;
   repeat: number;
@@ -45,7 +48,14 @@ function verbAnswers(p: ShownPhrase, spokenMode: boolean): string[] {
   return same && other.answer !== shown.answer ? [shown.answer, other.answer] : [shown.answer];
 }
 
-const PHASE_LABEL: Record<Phase, string> = { review: '復習', new: '新しいフレーズ', listen: '聞き取り' };
+const PHASE_LABEL: Record<Phase, string> = {
+  review: '復習',
+  new: '新しいフレーズ',
+  listen: '聞き取り',
+  compare: '発音（録音して聞き比べ）',
+};
+/** 録音の聞き比べは2問（第2段階） */
+const COMPARE_COUNT = 2;
 
 export function Session({ onExit }: { onExit: () => void }) {
   const todayStr = useMemo(today, []);
@@ -87,6 +97,7 @@ export function Session({ onExit }: { onExit: () => void }) {
         repeat: 0,
         choices: listeningChoices(byId.get(id)!, phrases.value),
       })),
+      ...compareIds(plan, byId).map((id): Task => ({ kind: 'compare', id, phase: 'compare', repeat: 0 })),
     ].filter((t): t is Task => !!t);
   });
 
@@ -162,7 +173,11 @@ export function Session({ onExit }: { onExit: () => void }) {
   const requeue = (t: Task): Task[] => {
     const again = { ...t, repeat: t.repeat + 1 };
     const q = [...queue];
-    if (t.kind === 'listen') q.push(again);
+    if (t.kind === 'listen') {
+      // 聞き取りの出し直しは、録音の聞き比べより前に入れる
+      const firstCompare = q.findIndex((x, i) => i > index && x.kind === 'compare');
+      q.splice(firstCompare === -1 ? q.length : firstCompare, 0, again);
+    }
     else {
       const firstListen = q.findIndex((x, i) => i > index && x.kind === 'listen');
       q.splice(firstListen === -1 ? q.length : firstListen, 0, again);
@@ -283,6 +298,9 @@ export function Session({ onExit }: { onExit: () => void }) {
             onPlay={() => say(item)}
             onNext={() => next(record(chosen && verbAnswers(item, spokenMode).includes(chosen) ? 'good' : 'bad'))}
           />
+        )}
+        {task.kind === 'compare' && (
+          <CompareCard p={item} spokenMode={spokenMode} onNext={() => next()} />
         )}
         {task.kind === 'listen' && (
           <ListenCard
@@ -510,6 +528,43 @@ function ListenCard(props: {
             次へ
           </button>
         )}
+      </div>
+    </>
+  );
+}
+
+/** 聞き比べに使う項目：今日の復習・新規の「話す」カード（動詞以外）から2つ。足りなければ聞き取りの項目 */
+function compareIds(plan: Plan, byId: Map<string, ShownPhrase>): string[] {
+  if (!isRecordingSupported()) return [];
+  const ok = (id: string) => {
+    const p = byId.get(id);
+    return !!p && p.category !== 'verb';
+  };
+  const pool = [...shuffle([...plan.review, ...plan.fresh].filter(ok)), ...plan.listening.filter(ok)];
+  return [...new Set(pool)].slice(0, COMPARE_COUNT);
+}
+
+/* ---------- 形式4：録音して、お手本と聞き比べる ---------- */
+function CompareCard(props: { p: ShownPhrase; spokenMode: boolean; onNext: () => void }) {
+  const { p } = props;
+  const text = shownPt(p, props.spokenMode);
+  const [done, setDone] = useState(recordedIds.value.has(p.id));
+  return (
+    <>
+      <div class="study-card">
+        <p class="ja prompt">{p.ja}</p>
+        <p class="pt big">
+          <PtText text={text} />
+        </p>
+        <p class="hint-line">「お手本」を聞いて、まねして録音。「自分の声」で聞き比べよう</p>
+        <div style={{ marginTop: 16 }}>
+          <RecordPanel itemId={p.id} modelText={speakable(text)} compact onRecorded={() => setDone(true)} />
+        </div>
+      </div>
+      <div class="session-actions">
+        <button class={done ? 'btn-primary wide' : 'btn-secondary'} onClick={props.onNext}>
+          {done ? '次へ' : 'スキップ'}
+        </button>
       </div>
     </>
   );

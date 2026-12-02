@@ -7,6 +7,7 @@ import { settings, updateSettings } from '../lib/settings';
 import { speak, speakingId, stopSpeaking } from '../lib/speech';
 import { CloseIcon, EditIcon, SpeakerIcon, StopIcon } from '../Icons';
 import { PtText, speakable } from './PtText';
+import { RecordPanel } from './RecordPanel';
 
 const RATES: { v: SpeechRate; label: string }[] = [
   { v: 0.6, label: 'ゆっくり' },
@@ -96,6 +97,9 @@ export function PhraseSheet({ phrase: p, onClose }: { phrase: ShownPhrase; onClo
                 </button>
               ))}
             </div>
+
+            <div class="field-label">自分の録音（お手本と聞き比べ）</div>
+            <RecordPanel itemId={p.id} modelText={speakable(text)} />
 
             {p.note && (
               <div class="note">

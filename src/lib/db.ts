@@ -56,6 +56,8 @@ export interface Settings {
   lastBackupAt: number | null;
   /** 話し言葉モード（ptSpoken があるものは話し言葉で表示） */
   spokenMode: boolean;
+  /** ミニ会話で日本語訳を表示するか */
+  dialogueJa?: boolean;
 }
 
 interface Stores {

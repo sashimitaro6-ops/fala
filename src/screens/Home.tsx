@@ -15,10 +15,14 @@ export function Home({
   onStart,
   onMemo,
   onSettings,
+  onPrep,
+  onDialogues,
 }: {
   onStart: () => void;
   onMemo: () => void;
   onSettings: () => void;
+  onPrep: () => void;
+  onDialogues: () => void;
 }) {
   const untranslated = sortedMemos.value.filter((m) => m.status === 'untranslated').length;
   const t = today();
@@ -65,6 +69,16 @@ export function Home({
             {untranslated > 0 && <small>未訳 {untranslated}件</small>}
           </span>
         </button>
+        <div class="home-links">
+          <button class="btn-secondary home-link" onClick={onPrep}>
+            <b>話す前の予習</b>
+            <small>話題を選んで2分</small>
+          </button>
+          <button class="btn-secondary home-link" onClick={onDialogues}>
+            <b>ミニ会話</b>
+            <small>穴埋めで進める</small>
+          </button>
+        </div>
         {contentError.value && <p class="err">教材の読み込みエラー：{contentError.value}</p>}
 
         <dl class="home-stats">

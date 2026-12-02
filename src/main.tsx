@@ -7,6 +7,7 @@ import { loadPhrases } from './data/phrases';
 import { initSpeech } from './lib/speech';
 import { loadProgress } from './lib/progress';
 import { loadMemos } from './data/memos';
+import { loadRecordings } from './lib/recordings';
 import { sessionActive } from './lib/appState';
 
 // 端末内データが勝手に消されないよう、永続化を要求（iOS 17+ はホーム画面起動で許可されやすい）
@@ -32,6 +33,7 @@ loadSettings().catch((e) => console.error('設定の読み込みに失敗', e));
 loadPhrases();
 loadProgress().catch((e) => console.error('記録の読み込みに失敗', e));
 loadMemos().catch((e) => console.error('メモの読み込みに失敗', e));
+loadRecordings().catch((e) => console.error('録音の読み込みに失敗', e));
 initSpeech();
 
 render(<App />, document.getElementById('app')!);

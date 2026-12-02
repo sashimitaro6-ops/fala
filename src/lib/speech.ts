@@ -40,7 +40,7 @@ export function initSpeech(): void {
 }
 
 /** 読み上げる。同じ項目をもう一度押すと止める */
-export function speak(id: string, text: string, rate: number): void {
+export function speak(id: string, text: string, rate: number, pitch = 1): void {
   if (!('speechSynthesis' in window)) return;
   const wasSame = speakingId.value === id;
   speechSynthesis.cancel();
@@ -51,6 +51,7 @@ export function speak(id: string, text: string, rate: number): void {
   u.lang = 'pt-BR';
   if (voice) u.voice = voice;
   u.rate = rate;
+  u.pitch = pitch;
   u.onend = u.onerror = () => {
     if (speakingId.value === id) speakingId.value = null;
   };
