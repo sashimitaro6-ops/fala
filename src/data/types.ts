@@ -72,7 +72,7 @@ export interface Phrase {
 }
 
 export interface DialogueTurn {
-  /** 'eu' = 自分、それ以外は相手役（家族の名前は入れない） */
+  /** 'eu' = 自分、それ以外は相手役（家族の名前は入れない）。表示名は src/data/dialogues.ts */
   speaker: string;
   pt: string;
   ja: string;

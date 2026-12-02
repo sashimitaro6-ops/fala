@@ -39,7 +39,9 @@ const dids = new Set();
 for (const d of dialogues) {
   if (dids.has(d.id)) err(d.id, 'id が重複');
   dids.add(d.id);
-  if (d.turns.length < 4 || d.turns.length > 6) err(d.id, `往復数 ${d.turns.length}（4〜6）`);
+  // 1本4〜6往復 ＝ セリフ8〜12個
+  if (d.turns.length < 8 || d.turns.length > 12) err(d.id, `セリフ数 ${d.turns.length}（8〜12）`);
+  if (d.turns.filter((t) => t.speaker === 'eu' && t.blank).length < 3) err(d.id, '自分の穴埋めは3つ以上');
   if (!d.turns.some((t) => t.speaker === 'eu')) err(d.id, '自分（eu）の発言がない');
   d.turns.forEach((t, i) => {
     if (!t.pt?.trim() || !t.ja?.trim()) err(`${d.id}[${i}]`, 'pt / ja が空');

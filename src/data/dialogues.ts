@@ -10,6 +10,7 @@ export const SPEAKERS: Record<string, { label: string; pitch: number }> = {
   cunhado: { label: '義理の兄弟', pitch: 0.9 },
   atendente: { label: '店員', pitch: 1.1 },
   motorista: { label: '運転手', pitch: 0.85 },
+  passante: { label: '通りがかりの人', pitch: 1.05 },
 };
 
 export function speakerOf(id: string) {

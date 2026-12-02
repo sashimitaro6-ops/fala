@@ -28,8 +28,30 @@
    },
    {
     "speaker": "sogra",
-    "pt": "Claro! Quer mais um pouquinho?",
-    "ja": "もちろん！もう少しどう？"
+    "pt": "Claro! É fácil, só demora um pouco.",
+    "ja": "もちろん！簡単よ、ちょっと時間がかかるだけ。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Que legal! O que tem dentro?",
+    "ja": "いいね！何が入ってるの？",
+    "blank": "O que tem"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Feijão preto, carne de porco e linguiça.",
+    "ja": "黒豆と豚肉とソーセージよ。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "No Japão é difícil achar feijão preto.",
+    "ja": "日本だと黒豆を見つけるのが難しいんです。",
+    "blank": "difícil"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Então come bastante aqui! Quer mais um pouquinho?",
+    "ja": "じゃあここでたくさん食べて！もう少しどう？"
    },
    {
     "speaker": "eu",
@@ -52,7 +74,7 @@
    {
     "speaker": "eu",
     "pt": "Quero sim, obrigado!",
-    "ja": "うん、ありがとう！",
+    "ja": "うん、ありがとうございます！",
     "blank": "Quero"
    },
    {
@@ -65,6 +87,28 @@
     "pt": "Sem açúcar, por favor.",
     "ja": "砂糖なしでお願いします。",
     "blank": "Sem"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "Sem açúcar? Cê é corajoso!",
+    "ja": "砂糖なし？勇気あるね！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "No Japão, a gente toma café sem açúcar.",
+    "ja": "日本では、コーヒーは砂糖なしで飲むんです。",
+    "blank": "toma"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "E aí, o que achou?",
+    "ja": "で、どう？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Tá forte, mas tá muito bom!",
+    "ja": "濃いけど、すごくおいしいです！",
+    "blank": "forte"
    }
   ]
  },
@@ -99,6 +143,34 @@
     "speaker": "cunhado",
     "pt": "É farinha de mandioca torrada. Experimenta!",
     "ja": "キャッサバ粉を炒めたもの。食べてみて！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Hum, é diferente, mas é gostoso!",
+    "ja": "うーん、変わってるけどおいしい！",
+    "blank": "gostoso"
+   },
+   {
+    "speaker": "cunhado",
+    "pt": "Quer uma cerveja?",
+    "ja": "ビール飲む？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Quero! Bem gelada, por favor.",
+    "ja": "飲む！よく冷えたのをお願い。",
+    "blank": "gelada"
+   },
+   {
+    "speaker": "cunhado",
+    "pt": "Aqui no Brasil é sempre bem gelada!",
+    "ja": "ブラジルではいつもキンキンだよ！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Então, saúde!",
+    "ja": "じゃあ、乾杯！",
+    "blank": "saúde"
    }
   ]
  },
@@ -120,8 +192,30 @@
    },
    {
     "speaker": "sogra",
-    "pt": "O prazer é meu. Você fala português?",
-    "ja": "こちらこそ。ポルトガル語話せるの？"
+    "pt": "O prazer é meu. Fez boa viagem?",
+    "ja": "こちらこそ。旅は順調だった？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Fiz, mas foi bem longa! Vinte e quatro horas.",
+    "ja": "順調でしたけど、すごく長かったです！24時間。",
+    "blank": "longa"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Nossa! Cê deve tá cansado.",
+    "ja": "まあ！疲れてるでしょう。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Um pouco. Mas tô muito feliz de conhecer vocês.",
+    "ja": "少し。でも皆さんに会えてすごくうれしいです。",
+    "blank": "feliz"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Que fofo! E você fala português?",
+    "ja": "なんてかわいい！ポルトガル語は話せるの？"
    },
    {
     "speaker": "eu",
@@ -137,7 +231,7 @@
    {
     "speaker": "eu",
     "pt": "Obrigado! Se eu errar, pode me corrigir.",
-    "ja": "ありがとう！間違えたら直してください。",
+    "ja": "ありがとうございます！間違えたら直してください。",
     "blank": "corrigir"
    }
   ]
@@ -155,13 +249,35 @@
    {
     "speaker": "eu",
     "pt": "Ainda não sei. Qual é o seu?",
-    "ja": "まだわからない。お義父さんのは？",
+    "ja": "まだわからないです。お義父さんのは？",
     "blank": "Qual"
    },
    {
     "speaker": "sogro",
     "pt": "Flamengo, claro!",
     "ja": "もちろんフラメンゴさ！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Por que o Flamengo?",
+    "ja": "どうしてフラメンゴなんですか？",
+    "blank": "Por que"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "Porque tem a maior torcida do Brasil!",
+    "ja": "ブラジルで一番ファンが多いからさ！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "No Japão, eu gosto de beisebol.",
+    "ja": "日本では野球が好きです。",
+    "blank": "beisebol"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "Beisebol? Aqui quase ninguém assiste.",
+    "ja": "野球？こっちではほとんど誰も見ないな。"
    },
    {
     "speaker": "eu",
@@ -173,6 +289,17 @@
     "speaker": "sogro",
     "pt": "Isso aí! Bem-vindo à família!",
     "ja": "その通り！家族へようこそ！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Domingo a gente assiste o jogo juntos?",
+    "ja": "日曜日に一緒に試合を見ませんか？",
+    "blank": "juntos"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "Combinado!",
+    "ja": "決まりだ！"
    }
   ]
  },
@@ -184,8 +311,30 @@
    {
     "speaker": "eu",
     "pt": "Já tenho que ir. Obrigado por tudo!",
-    "ja": "もう行かなきゃ。いろいろありがとう！",
+    "ja": "もう行かなきゃ。いろいろありがとうございました！",
     "blank": "Obrigado por tudo"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Já? Fica mais um pouco!",
+    "ja": "もう？もう少しいなさいよ！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Queria ficar, mas amanhã eu acordo cedo.",
+    "ja": "いたいんですけど、明日早起きなんです。",
+    "blank": "cedo"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Tá bom. Leva um pedaço de bolo pra casa.",
+    "ja": "わかった。ケーキをひと切れ持って帰りなさい。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Sério? Muito obrigado!",
+    "ja": "本当ですか？ありがとうございます！",
+    "blank": "Sério"
    },
    {
     "speaker": "sogra",
@@ -195,13 +344,19 @@
    {
     "speaker": "eu",
     "pt": "Vou voltar mais vezes. Hoje foi muito bom!",
-    "ja": "また来ます。今日はすごく楽しかった！",
+    "ja": "また来ます。今日はすごく楽しかったです！",
     "blank": "voltar"
    },
    {
     "speaker": "sogra",
     "pt": "Vai com Deus! Manda notícia quando chegar.",
     "ja": "気をつけて！着いたら連絡してね。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Pode deixar! Boa noite!",
+    "ja": "任せてください！おやすみなさい！",
+    "blank": "Pode deixar"
    }
   ]
  },
@@ -223,14 +378,47 @@
    },
    {
     "speaker": "namorada",
-    "pt": "Ih, travou de novo?",
-    "ja": "あれ、また固まった？"
+    "pt": "E agora? Melhorou?",
+    "ja": "今は？良くなった？"
    },
    {
     "speaker": "eu",
-    "pt": "Travou. Vou te ligar de novo.",
-    "ja": "固まった。かけ直すね。",
+    "pt": "Não, ainda tá ruim. Cê tá onde?",
+    "ja": "ううん、まだ悪い。どこにいるの？",
+    "blank": "onde"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Tô no ônibus, voltando pra casa.",
+    "ja": "バスの中、家に帰るところ。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Ah, entendi. Ih, travou!",
+    "ja": "ああ、なるほど。あ、固まった！",
+    "blank": "travou"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Alô? Alô?",
+    "ja": "もしもし？もしもし？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Vou te ligar de novo quando cê chegar.",
+    "ja": "着いたらかけ直すね。",
     "blank": "ligar de novo"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Tá bom, me liga daqui a vinte minutos!",
+    "ja": "わかった、20分後に電話して！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Combinado. Beijo!",
+    "ja": "わかった。じゃあね！",
+    "blank": "Combinado"
    }
   ]
  },
@@ -257,14 +445,42 @@
    },
    {
     "speaker": "eu",
-    "pt": "Bom dia, então! Eu já vou dormir.",
-    "ja": "じゃあおはよう！僕はもう寝るよ。",
-    "blank": "Bom dia"
+    "pt": "Bom dia, então! Dormiu bem?",
+    "ja": "じゃあおはよう！よく眠れた？",
+    "blank": "Dormiu"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Dormi, mas sonhei com você.",
+    "ja": "眠れたよ、でもあなたの夢を見た。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Sério? O que eu tava fazendo?",
+    "ja": "本当？僕は何してた？",
+    "blank": "tava fazendo"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Tava falando português perfeito!",
+    "ja": "完璧なポルトガル語を話してた！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Haha, um dia eu chego lá! Agora eu vou dormir.",
+    "ja": "はは、いつかそうなるよ！もう寝るね。",
+    "blank": "dormir"
    },
    {
     "speaker": "namorada",
     "pt": "Boa noite, dorme bem!",
     "ja": "おやすみ、よく寝てね！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Bom dia pra você! Até amanhã.",
+    "ja": "君はおはよう！また明日。",
+    "blank": "Até amanhã"
    }
   ]
  },
@@ -281,7 +497,7 @@
    {
     "speaker": "eu",
     "pt": "Tudo ótimo! E a família, tudo bem?",
-    "ja": "最高です！家族のみなさんは元気？",
+    "ja": "最高です！家族のみなさんは元気ですか？",
     "blank": "família"
    },
    {
@@ -297,8 +513,30 @@
    },
    {
     "speaker": "sogra",
-    "pt": "Aqui tá um calor! Que saudade de você!",
-    "ja": "こっちは暑いわよ！会いたいわ！"
+    "pt": "Aqui tá um calor! Tá fazendo trinta e cinco graus.",
+    "ja": "こっちは暑いわよ！35度もあるの。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Nossa! Que inveja!",
+    "ja": "うわ！うらやましい！",
+    "blank": "inveja"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Quando você vem pra cá?",
+    "ja": "いつこっちに来るの？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Em fevereiro! Já comprei a passagem.",
+    "ja": "2月です！もう航空券を買いました。",
+    "blank": "passagem"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Que bom! Que saudade de você!",
+    "ja": "よかった！会いたいわ！"
    },
    {
     "speaker": "eu",
@@ -337,8 +575,30 @@
    },
    {
     "speaker": "namorada",
-    "pt": "Te amo!",
-    "ja": "愛してる！"
+    "pt": "O que você quer fazer quando chegar?",
+    "ja": "着いたら何したい？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Quero te dar um abraço bem forte.",
+    "ja": "ぎゅっとハグしたい。",
+    "blank": "abraço"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Só isso?",
+    "ja": "それだけ？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "E quero comer a comida da sua mãe!",
+    "ja": "それと、君のお母さんの料理が食べたい！",
+    "blank": "comida"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Haha, ela vai adorar! Te amo!",
+    "ja": "はは、お母さん喜ぶよ！愛してる！"
    },
    {
     "speaker": "eu",
@@ -366,8 +626,41 @@
    },
    {
     "speaker": "namorada",
-    "pt": "Tadinho! Descansa, tá?",
-    "ja": "かわいそうに！休んでね。"
+    "pt": "Tadinho! Comeu alguma coisa?",
+    "ja": "かわいそうに！何か食べた？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Ainda não. Vou fazer um lámen.",
+    "ja": "まだ。ラーメンを作るよ。",
+    "blank": "Ainda não"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "De novo? Cê precisa comer melhor!",
+    "ja": "また？もっとちゃんと食べなきゃ！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Eu sei, eu sei. Amanhã eu cozinho.",
+    "ja": "わかってる、わかってる。明日は料理するよ。",
+    "blank": "cozinho"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Promete?",
+    "ja": "約束する？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Prometo!",
+    "ja": "約束する！",
+    "blank": "Prometo"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Então descansa, tá?",
+    "ja": "じゃあ休んでね。"
    },
    {
     "speaker": "eu",
@@ -395,6 +688,28 @@
    },
    {
     "speaker": "eu",
+    "pt": "Eu sei. Dormi cedo, tava muito cansado.",
+    "ja": "わかってる。早く寝ちゃったんだ、すごく疲れてて。",
+    "blank": "Dormi"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Cê podia ter mandado uma mensagem.",
+    "ja": "メッセージくらい送れたでしょ。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Cê tem razão. Desculpa mesmo.",
+    "ja": "君の言うとおり。本当にごめん。",
+    "blank": "razão"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Tá bom, tá bom.",
+    "ja": "もういいよ、わかった。"
+   },
+   {
+    "speaker": "eu",
     "pt": "Cê tá brava comigo?",
     "ja": "怒ってる？",
     "blank": "brava"
@@ -408,7 +723,7 @@
     "speaker": "eu",
     "pt": "Claro! Prometo.",
     "ja": "もちろん！約束する。",
-    "blank": "Prometo"
+    "blank": "Claro"
    }
   ]
  },
@@ -430,14 +745,36 @@
    },
    {
     "speaker": "cunhado",
-    "pt": "E as casas são pequenas?",
-    "ja": "家は小さいの？"
+    "pt": "Por quê?",
+    "ja": "どうして？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Pra não sujar a casa. E é mais confortável.",
+    "ja": "家を汚さないため。それに楽だし。",
+    "blank": "sujar"
+   },
+   {
+    "speaker": "cunhado",
+    "pt": "Faz sentido. E as casas são pequenas?",
+    "ja": "なるほど。家は小さいの？"
    },
    {
     "speaker": "eu",
     "pt": "São pequenas, principalmente em Tóquio.",
     "ja": "小さいよ、特に東京は。",
     "blank": "pequenas"
+   },
+   {
+    "speaker": "cunhado",
+    "pt": "E o aluguel é caro?",
+    "ja": "家賃は高い？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "É bem caro, mas o transporte é ótimo.",
+    "ja": "かなり高いけど、交通は最高だよ。",
+    "blank": "caro"
    },
    {
     "speaker": "cunhado",
@@ -465,7 +802,7 @@
    {
     "speaker": "eu",
     "pt": "Gosto das duas! Mas sinto falta de lámen.",
-    "ja": "どっちも好き！でもラーメンが恋しい。",
+    "ja": "どっちも好きです！でもラーメンが恋しい。",
     "blank": "sinto falta"
    },
    {
@@ -476,13 +813,41 @@
    {
     "speaker": "eu",
     "pt": "O sushi daqui é diferente, tem cream cheese!",
-    "ja": "こっちの寿司は違うんだ、クリームチーズが入ってる！",
+    "ja": "こっちの寿司は違うんです、クリームチーズが入ってる！",
     "blank": "diferente"
    },
    {
     "speaker": "sogra",
-    "pt": "Nossa, não sabia!",
-    "ja": "あら、知らなかった！"
+    "pt": "Nossa, não sabia! E no Japão não tem?",
+    "ja": "あら、知らなかった！日本にはないの？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Quase não tem. Lá é só peixe e arroz.",
+    "ja": "ほとんどないです。向こうは魚とご飯だけ。",
+    "blank": "peixe"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "E qual comida brasileira você mais gosta?",
+    "ja": "ブラジル料理で一番好きなのは？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Pão de queijo! Eu comeria todo dia.",
+    "ja": "ポン・デ・ケージョ！毎日でも食べたいです。",
+    "blank": "todo dia"
+   },
+   {
+    "speaker": "sogra",
+    "pt": "Então amanhã eu faço pra você!",
+    "ja": "じゃあ明日作ってあげる！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Sério? Que maravilha! Obrigado!",
+    "ja": "本当ですか？やった！ありがとうございます！",
+    "blank": "maravilha"
    }
   ]
  },
@@ -504,8 +869,41 @@
    },
    {
     "speaker": "sogro",
-    "pt": "E terremoto? Tem muito?",
-    "ja": "地震は？多いの？"
+    "pt": "E se você perde a carteira?",
+    "ja": "財布をなくしたら？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Geralmente alguém leva pra polícia.",
+    "ja": "たいてい誰かが警察に届けてくれます。",
+    "blank": "polícia"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "Sério? Aqui seria difícil!",
+    "ja": "本当？こっちじゃ難しいな！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "E aqui, onde é perigoso?",
+    "ja": "こっちではどこが危ないですか？",
+    "blank": "perigoso"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "À noite, é melhor não andar sozinho.",
+    "ja": "夜は一人で歩かないほうがいい。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Entendi. Vou tomar cuidado.",
+    "ja": "わかりました。気をつけます。",
+    "blank": "cuidado"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "E terremoto? Tem muito no Japão?",
+    "ja": "地震は？日本は多いの？"
    },
    {
     "speaker": "eu",
@@ -533,8 +931,30 @@
    },
    {
     "speaker": "sogro",
-    "pt": "Que legal! E gosta do seu trabalho?",
-    "ja": "いいね！仕事は好き？"
+    "pt": "Que legal! Que tipo de coisa você faz?",
+    "ja": "いいね！どんなことをしてるの？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Eu faço aplicativos de celular.",
+    "ja": "スマホのアプリを作っています。",
+    "blank": "aplicativos"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "Igual a esse que você usa pra estudar?",
+    "ja": "勉強に使ってるようなやつ？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Isso! Esse eu mesmo fiz.",
+    "ja": "そうです！これは自分で作りました。",
+    "blank": "mesmo"
+   },
+   {
+    "speaker": "sogro",
+    "pt": "Nossa! E gosta do seu trabalho?",
+    "ja": "すごい！仕事は好き？"
    },
    {
     "speaker": "eu",
@@ -546,6 +966,12 @@
     "speaker": "sogro",
     "pt": "Trabalho é assim mesmo. Força!",
     "ja": "仕事はそんなもんだよ。がんばって！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Obrigado! Vou me esforçar.",
+    "ja": "ありがとうございます！がんばります。",
+    "blank": "esforçar"
    }
   ]
  },
@@ -567,13 +993,46 @@
    },
    {
     "speaker": "namorada",
-    "pt": "Sério? Que bom!",
-    "ja": "本当？よかった！"
+    "pt": "Sério? Que bom! Quantos dias?",
+    "ja": "本当？よかった！何日？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Duas semanas.",
+    "ja": "2週間。",
+    "blank": "semanas"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Só duas? Fica um mês!",
+    "ja": "2週間だけ？1か月いてよ！"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Queria muito, mas não dá.",
+    "ja": "すごくそうしたいけど、無理なんだ。",
+    "blank": "não dá"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Tudo bem. O que você quer fazer aqui?",
+    "ja": "わかった。こっちで何したい？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Quero ir à praia e conhecer seus amigos.",
+    "ja": "ビーチに行って、君の友達に会いたい。",
+    "blank": "praia"
+   },
+   {
+    "speaker": "namorada",
+    "pt": "Vai ser perfeito!",
+    "ja": "最高になるね！"
    },
    {
     "speaker": "eu",
     "pt": "Pois é! A gente vai se ver logo.",
-    "ja": "そうなんだ！もうすぐ会えるね。",
+    "ja": "そうだね！もうすぐ会えるね。",
     "blank": "se ver"
    }
   ]
@@ -595,9 +1054,14 @@
     "blank": "olhando"
    },
    {
+    "speaker": "atendente",
+    "pt": "Fica à vontade!",
+    "ja": "ごゆっくりどうぞ！"
+   },
+   {
     "speaker": "eu",
     "pt": "Quanto é essa camiseta?",
-    "ja": "このTシャツはいくら？",
+    "ja": "このTシャツはいくらですか？",
     "blank": "Quanto"
    },
    {
@@ -608,13 +1072,35 @@
    {
     "speaker": "eu",
     "pt": "Tá caro! Faz um desconto?",
-    "ja": "高いなあ！安くしてくれる？",
+    "ja": "高いなあ！安くしてもらえますか？",
     "blank": "desconto"
    },
    {
     "speaker": "atendente",
-    "pt": "Faço por quarenta. Aceito Pix!",
-    "ja": "40にしましょう。Pixも使えますよ！"
+    "pt": "Faço por quarenta.",
+    "ja": "40にしましょう。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Tem em outra cor?",
+    "ja": "ほかの色はありますか？",
+    "blank": "outra cor"
+   },
+   {
+    "speaker": "atendente",
+    "pt": "Tem azul e verde.",
+    "ja": "青と緑があります。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Vou levar a azul. Aceita Pix?",
+    "ja": "青にします。Pixは使えますか？",
+    "blank": "Pix"
+   },
+   {
+    "speaker": "atendente",
+    "pt": "Aceito, sim!",
+    "ja": "使えますよ！"
    }
   ]
  },
@@ -641,8 +1127,41 @@
    },
    {
     "speaker": "eu",
-    "pt": "Beleza. Pode parar no terminal dois?",
-    "ja": "わかりました。第2ターミナルで止めてもらえますか？",
+    "pt": "Tá bom. Meu voo é às seis.",
+    "ja": "わかりました。飛行機は6時です。",
+    "blank": "voo"
+   },
+   {
+    "speaker": "motorista",
+    "pt": "Dá tempo, fica tranquilo. De onde você é?",
+    "ja": "間に合いますよ、安心して。どちらの出身ですか？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Sou do Japão.",
+    "ja": "日本です。",
+    "blank": "Japão"
+   },
+   {
+    "speaker": "motorista",
+    "pt": "Do Japão! E tá gostando do Brasil?",
+    "ja": "日本から！ブラジルは気に入ってますか？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Tô adorando! Vou sentir saudade.",
+    "ja": "大好きです！さみしくなります。",
+    "blank": "sentir saudade"
+   },
+   {
+    "speaker": "motorista",
+    "pt": "Chegamos! Qual terminal?",
+    "ja": "着きました！どのターミナルですか？"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Pode parar no terminal dois, por favor.",
+    "ja": "第2ターミナルで止めてください。",
     "blank": "parar"
    }
   ]
@@ -659,7 +1178,7 @@
     "blank": "onde fica"
    },
    {
-    "speaker": "atendente",
+    "speaker": "passante",
     "pt": "Vai reto e vira à direita na segunda rua.",
     "ja": "まっすぐ行って、2本目の道を右です。"
    },
@@ -670,15 +1189,42 @@
     "blank": "mais devagar"
    },
    {
-    "speaker": "atendente",
+    "speaker": "passante",
     "pt": "Claro! Reto... e depois à direita.",
     "ja": "もちろん！まっすぐ…それから右です。"
    },
    {
     "speaker": "eu",
-    "pt": "Ah, entendi! Muito obrigado!",
-    "ja": "ああ、わかりました！ありがとうございます！",
-    "blank": "entendi"
+    "pt": "Ah, entendi! É longe?",
+    "ja": "ああ、わかりました！遠いですか？",
+    "blank": "longe"
+   },
+   {
+    "speaker": "passante",
+    "pt": "Não, uns cinco minutos a pé.",
+    "ja": "いいえ、歩いて5分くらいです。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Ótimo! E dá pra pagar com cartão lá?",
+    "ja": "よかった！そこはカードで払えますか？",
+    "blank": "cartão"
+   },
+   {
+    "speaker": "passante",
+    "pt": "Dá, sim. Pode passar o cartão na catraca.",
+    "ja": "払えますよ。改札でカードをタッチできます。"
+   },
+   {
+    "speaker": "eu",
+    "pt": "Muito obrigado!",
+    "ja": "ありがとうございます！",
+    "blank": "obrigado"
+   },
+   {
+    "speaker": "passante",
+    "pt": "De nada, boa viagem!",
+    "ja": "どういたしまして、良い旅を！"
    }
   ]
  }

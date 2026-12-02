@@ -35,7 +35,7 @@ export function DialogueList({ onBack, onOpen, topic }: { onBack: () => void; on
                   <span class="pt dialogue-title">{d.title}</span>
                   <span class="ja">{d.turns[0].pt}</span>
                   <span class="row-tags">
-                    <span class="tag">セリフ{d.turns.length}つ</span>
+                    <span class="tag">{Math.ceil(d.turns.length / 2)}往復</span>
                     <span class="tag">相手：{speakerOf(d.turns.find((x) => x.speaker !== 'eu')!.speaker).label}</span>
                   </span>
                 </button>
