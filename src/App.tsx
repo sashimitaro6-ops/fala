@@ -9,6 +9,7 @@ import { Log } from './screens/Log';
 import { Settings } from './screens/Settings';
 import { Prep } from './screens/Prep';
 import { DialogueList, DialoguePlayer } from './screens/Dialogues';
+import { Numbers } from './screens/Numbers';
 
 type Tab = 'home' | 'memo' | 'book' | 'log';
 const TABS: { id: Tab; label: string; Icon: FunctionComponent<{ filled?: boolean }> }[] = [
@@ -27,6 +28,7 @@ export function App() {
   const openSettings = () => setPage('settings');
   /** 全画面（下のタブなし） */
   const [prepOpen, setPrepOpen] = useState(false);
+  const [numbersOpen, setNumbersOpen] = useState(false);
   const [dialogueId, setDialogueId] = useState<string | null>(null);
   /** ホームの「すぐ書く」から来たときは入力欄にフォーカス */
   const [memoFocus, setMemoFocus] = useState(false);
@@ -39,6 +41,7 @@ export function App() {
   // 今日の10分は全画面（下のタブを出さない）
   if (inSession) return <Session onExit={() => setInSession(false)} />;
   if (dialogueId) return <DialoguePlayer id={dialogueId} onClose={() => setDialogueId(null)} />;
+  if (numbersOpen) return <Numbers onBack={() => setNumbersOpen(false)} />;
   if (prepOpen) return <Prep onBack={() => setPrepOpen(false)} onDialogue={(id) => setDialogueId(id)} />;
 
   return (
@@ -57,10 +60,11 @@ export function App() {
             onSettings={openSettings}
             onPrep={() => setPrepOpen(true)}
             onDialogues={() => setPage('dialogues')}
+            onNumbers={() => setNumbersOpen(true)}
           />
         )}
         {!pageOpen && tab === 'memo' && <Memo autoFocus={memoFocus} />}
-        {!pageOpen && tab === 'book' && <PhraseBook />}
+        {!pageOpen && tab === 'book' && <PhraseBook onNumbers={() => setNumbersOpen(true)} />}
         {!pageOpen && tab === 'log' && <Log />}
       </main>
 

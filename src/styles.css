@@ -688,3 +688,31 @@ select {
 .home-link { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 16px; min-height: 72px; text-align: left; }
 .home-link b { font-size: 1rem; }
 .home-link small { font-size: 0.8rem; font-weight: 600; color: var(--fg-2); }
+
+/* ===== 数字の聞き取り ===== */
+.num-form { margin-top: 12px; }
+.num-field input, .num-pair input {
+  width: 100%; text-align: center; font-family: 'Nunito Variable', sans-serif;
+  font-size: max(16px, 1.8rem); font-weight: 800; min-height: 64px; font-variant-numeric: tabular-nums;
+}
+.num-pair { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.3rem; }
+.num-pair input { flex: 1; min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.home-link.wide-link { grid-column: 1 / -1; min-height: 64px; }
+.num-row { flex-direction: row !important; flex-wrap: wrap; align-items: baseline; gap: 4px 14px !important; }
+.num-digit { font-family: 'Nunito Variable', sans-serif; font-weight: 800; font-size: 1.25rem; min-width: 2.6em; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.num-row .ja { flex-basis: 100%; font-size: 0.85rem; }
+
+/* ===== ショートカット手順 ===== */
+.copy-row { display: flex; align-items: stretch; gap: 8px; }
+.url {
+  flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; background: var(--disabled-bg);
+  font-size: 0.85rem; line-height: 1.4; overflow-wrap: anywhere; color: var(--fg);
+}
+.copy-btn { width: auto; min-height: 48px; padding: 0 14px; flex: none; }
+.steps { margin-top: 14px; }
+.steps summary { font-weight: 700; min-height: 36px; cursor: pointer; }
+.steps ol { margin: 8px 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
+.steps p { line-height: 1.7; margin: 8px 0 0; }
+.warn-soft { margin: 14px 0 0; padding: 10px 12px; border-left: 4px solid var(--danger); background: var(--disabled-bg); border-radius: 0 10px 10px 0; line-height: 1.6; font-size: 0.95rem; }
+.num-pair input::placeholder { color: var(--fg-2); opacity: 0.4; }

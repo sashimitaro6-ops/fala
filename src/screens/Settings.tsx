@@ -42,10 +42,7 @@ export function Settings({ onBack }: { onBack: () => void }) {
         <StudySection />
         <FamilySection />
         <OfflineSection />
-        <section class="card">
-          <h2>毎日の起動（ショートカット）</h2>
-          <p class="sub-text">iPhoneのショートカットで毎日決まった時間にアプリを開く手順は、第3段階で追加します。</p>
-        </section>
+        <ShortcutSection />
       </div>
     </>
   );
@@ -332,6 +329,66 @@ function OfflineSection() {
         </p>
       )}
       <p class="sub-text">翻訳サイトやClaudeを開くボタンだけは、インターネットが必要です。</p>
+    </section>
+  );
+}
+
+/* ---------- 毎日の起動（ショートカットのオートメーション） ---------- */
+function ShortcutSection() {
+  // ホーム画面のWebアプリを開くには URL の前に webapp:// を付ける（Apple公式ではない方法）
+  const appUrl = `${location.origin}${import.meta.env.BASE_URL}`;
+  const openUrl = `webapp://${appUrl}`;
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(openUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section class="card">
+      <h2>毎日の起動（ショートカット）</h2>
+      <p class="sub-text">
+        iPhoneの「ショートカット」アプリのオートメーションで、毎日決まった時刻に Fala! を開きます。iOSのバージョンによって表示が少し違うことがあります。
+      </p>
+
+      <div class="field-label">開くURL</div>
+      <div class="copy-row">
+        <code class="url">{openUrl}</code>
+        <button class="btn-secondary copy-btn" onClick={copy}>
+          {copied ? '✓ コピー済み' : 'コピー'}
+        </button>
+      </div>
+
+      <details class="steps" open>
+        <summary>設定の手順</summary>
+        <ol>
+          <li>
+            まず動くか確かめる：「ショートカット」アプリ →「ショートカット」タブ →「＋」→「アクションを追加」→「URLを開く」を追加し、上のURLを貼り付けて ▶ を押す。<b>ホーム画面の Fala! が開けばOK</b>
+          </li>
+          <li>下の「オートメーション」タブ →「＋」（初めてなら「新規オートメーション」）</li>
+          <li>「時刻」を選び、時刻（例：21:00）と「毎日」を設定。「すぐに実行」を選んで「次へ」</li>
+          <li>「新規の空のオートメーション」→「アクションを追加」→「URLを開く」を追加</li>
+          <li>上のURLを貼り付けて「完了」</li>
+        </ol>
+      </details>
+
+      <p class="warn-soft">
+        <b>https:// のまま使わないでください。</b>Safariで開いてしまい、ホーム画面の Fala!
+        とはデータ（進み具合・メモ）が別になります。
+      </p>
+
+      <details class="steps">
+        <summary>手順1で Safari が開いた・何も起きなかったとき</summary>
+        <p>
+          webapp:// はAppleの公式な機能ではないため、iOSによっては動きません。その場合は、手順4で「URLを開く」の代わりに「通知を表示」を追加し、本文を「Fala!
+          の時間です」にしてください。通知が来たら、ホーム画面の Fala! から開きます。
+        </p>
+      </details>
     </section>
   );
 }

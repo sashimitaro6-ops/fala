@@ -9,11 +9,12 @@ import { CloseIcon, SearchIcon, SpeakerIcon, StopIcon } from '../Icons';
 import { PtText, speakable } from '../components/PtText';
 import { PhraseSheet } from '../components/PhraseSheet';
 import { VoiceNotice } from '../components/VoiceNotice';
+import { numberToPt } from '../lib/ptNumbers';
 
 const CATEGORIES: PhraseCategory[] = ['scene', 'aizuchi', 'family', 'verb', 'number'];
 const VERB_LABEL: Record<string, string> = { present: '現在', past: '過去', future: '未来' };
 
-export function PhraseBook() {
+export function PhraseBook({ onNumbers }: { onNumbers: () => void }) {
   const [category, setCategory] = useState<PhraseCategory>('scene');
   const [sub, setSub] = useState<string | null>(null); // 話題（動詞は動詞名）
   const [query, setQuery] = useState('');
@@ -82,7 +83,7 @@ export function PhraseBook() {
                   }}
                 >
                   {CATEGORY_LABELS[c]}
-                  <span class="n">{counts.get(c) ?? 0}</span>
+                  {c !== 'number' && <span class="n">{counts.get(c) ?? 0}</span>}
                 </button>
               ))}
             </div>
@@ -102,6 +103,7 @@ export function PhraseBook() {
         )}
       </div>
 
+      {!(category === 'number' && !q) && (
       <label class="switch-row">
         <span>
           話し言葉で表示
@@ -115,16 +117,14 @@ export function PhraseBook() {
           onChange={(e) => updateSettings({ spokenMode: e.currentTarget.checked })}
         />
       </label>
+      )}
 
       {hasPtVoice.value === false && <VoiceNotice />}
 
       {q && <p class="result-count">{list.length}件見つかりました</p>}
 
       {category === 'number' && !q ? (
-        <div class="card empty">
-          <p>数字・時刻・値段は第3段階で追加します。</p>
-          <p class="sub">アプリがその場で数字を作って読み上げ、聞き取って入力する練習です。</p>
-        </div>
+        <NumberGuide onStart={onNumbers} />
       ) : list.length === 0 ? (
         <div class="card empty">
           <p>見つかりませんでした。</p>
@@ -167,5 +167,56 @@ export function PhraseBook() {
 
       {open && <PhraseSheet phrase={open} onClose={() => setOpenId(null)} />}
     </div>
+  );
+}
+
+/** 「数字」タブ：聞き取り練習への入口と、数の読み方の早見表 */
+const NUMBER_TABLE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 30, 40, 50, 60, 70, 80, 90, 100, 101, 200, 300, 500, 1000, 2000];
+
+/** 女性形になる数の例 */
+const FEM_EXAMPLE: Record<number, string> = {
+  1: 'uma hora',
+  2: 'duas horas',
+  21: 'vinte e uma pessoas',
+  200: 'duzentas pessoas',
+  300: 'trezentas páginas',
+  500: 'quinhentas pessoas',
+};
+
+function NumberGuide({ onStart }: { onStart: () => void }) {
+  return (
+    <>
+      <button class="btn-primary wide" onClick={onStart}>
+        聞き取りを練習する
+      </button>
+      <p class="hint">数字・時刻・値段を、アプリがその場で作って読み上げます</p>
+      <h2 class="section-title">数の読み方</h2>
+      <ul class="phrase-list">
+        {NUMBER_TABLE.map((n) => {
+          const id = `num-table-${n}`;
+          const word = numberToPt(n);
+          return (
+            <li key={n} class="phrase-row">
+              <div class="row-main num-row">
+                <span class="num-digit">{n}</span>
+                <span class="pt">{word}</span>
+                {FEM_EXAMPLE[n] && (
+                  <span class="ja">
+                    女性名詞の前では {numberToPt(n, 'f')}（例：{FEM_EXAMPLE[n]}）
+                  </span>
+                )}
+              </div>
+              <button
+                class={`play ${speakingId.value === id ? 'on' : ''}`}
+                aria-label="読み上げる"
+                onClick={() => speak(id, word, settings.value.speechRate)}
+              >
+                <SpeakerIcon />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

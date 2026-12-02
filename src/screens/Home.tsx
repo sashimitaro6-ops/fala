@@ -17,12 +17,14 @@ export function Home({
   onSettings,
   onPrep,
   onDialogues,
+  onNumbers,
 }: {
   onStart: () => void;
   onMemo: () => void;
   onSettings: () => void;
   onPrep: () => void;
   onDialogues: () => void;
+  onNumbers: () => void;
 }) {
   const untranslated = sortedMemos.value.filter((m) => m.status === 'untranslated').length;
   const t = today();
@@ -77,6 +79,10 @@ export function Home({
           <button class="btn-secondary home-link" onClick={onDialogues}>
             <b>ミニ会話</b>
             <small>穴埋めで進める</small>
+          </button>
+          <button class="btn-secondary home-link wide-link" onClick={onNumbers}>
+            <b>数字・時刻・値段の聞き取り</b>
+            <small>読み上げを聞いて数を入力</small>
           </button>
         </div>
         {contentError.value && <p class="err">教材の読み込みエラー：{contentError.value}</p>}
