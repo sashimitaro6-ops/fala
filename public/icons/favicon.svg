@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="112" fill="#007A33"/>
+    
+    <path d="M64,136
+      Q64,96 104,96
+      L408,96 Q448,96 448,136
+      L448,328 Q448,368 408,368
+      L208,368 L120,440 L136,368
+      L104,368 Q64,368 64,328 Z"
+      fill="#FFFFFF"/>
+    <text x="256" y="274" text-anchor="middle"
+      font-family="'Arial Rounded MT Bold', 'Nunito', 'Helvetica Neue', sans-serif" font-weight="900" font-size="124" fill="#007A33">Fala!</text>
+  </svg>

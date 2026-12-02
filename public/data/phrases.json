@@ -1,0 +1,2689 @@
+[
+ {
+  "id": "sc-meal-01",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "召し上がれ／いただきます",
+  "pt": "Bom apetite!",
+  "note": "「いただきます」に当たる言葉はなく、食べる前にお互いに言う"
+ },
+ {
+  "id": "sc-meal-02",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "すごくおいしい！",
+  "pt": "Está uma delícia!",
+  "ptSpoken": "Tá uma delícia!"
+ },
+ {
+  "id": "sc-meal-03",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "これは何？",
+  "pt": "O que é isso?",
+  "ptSpoken": "Que que é isso?"
+ },
+ {
+  "id": "sc-meal-04",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "もう少しもらってもいい？",
+  "pt": "Posso pegar mais um pouco?",
+  "ptSpoken": "Posso pegar mais um pouquinho?",
+  "note": "-inho を付けると柔らかい言い方になる"
+ },
+ {
+  "id": "sc-meal-05",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "お腹いっぱいです",
+  "pt": "Estou satisfeito.",
+  "ptSpoken": "Tô satisfeito.",
+  "note": "女性は satisfeita"
+ },
+ {
+  "id": "sc-meal-06",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "お腹すいた",
+  "pt": "Estou com fome.",
+  "ptSpoken": "Tô com fome."
+ },
+ {
+  "id": "sc-meal-07",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "のどがかわいた",
+  "pt": "Estou com sede.",
+  "ptSpoken": "Tô com sede."
+ },
+ {
+  "id": "sc-meal-08",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "これ、誰が作ったの？",
+  "pt": "Quem fez isso?"
+ },
+ {
+  "id": "sc-meal-09",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "作り方を教えてくれる？",
+  "pt": "Você me ensina a fazer?",
+  "ptSpoken": "Cê me ensina a fazer?"
+ },
+ {
+  "id": "sc-meal-10",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "辛いものはあまり得意じゃない",
+  "pt": "Não gosto muito de comida apimentada."
+ },
+ {
+  "id": "sc-meal-11",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "フェイジョアーダが大好き！",
+  "pt": "Eu adoro feijoada!"
+ },
+ {
+  "id": "sc-meal-12",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "塩を取ってもらえる？",
+  "pt": "Você pode me passar o sal?",
+  "ptSpoken": "Pode me passar o sal?"
+ },
+ {
+  "id": "sc-meal-13",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "乾杯！",
+  "pt": "Saúde!",
+  "note": "Tim-tim! も使う"
+ },
+ {
+  "id": "sc-meal-14",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "もう十分です、ありがとう",
+  "pt": "Já está bom, obrigado.",
+  "ptSpoken": "Já tá bom, obrigado.",
+  "note": "女性は obrigada"
+ },
+ {
+  "id": "sc-meal-15",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "コーヒー飲む？",
+  "pt": "Você quer um café?",
+  "ptSpoken": "Quer um cafezinho?",
+  "note": "cafezinho は小さなカップの濃いコーヒー。おもてなしの定番"
+ },
+ {
+  "id": "sc-meal-16",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "砂糖なしでお願いします",
+  "pt": "Sem açúcar, por favor."
+ },
+ {
+  "id": "sc-meal-17",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "ごちそうさま、おいしかった！",
+  "pt": "Estava muito bom, obrigado!",
+  "ptSpoken": "Tava muito bom, valeu!"
+ },
+ {
+  "id": "sc-meal-18",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "お皿は私が洗うよ",
+  "pt": "Eu lavo a louça.",
+  "ptSpoken": "Deixa que eu lavo a louça."
+ },
+ {
+  "id": "sc-meal-19",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "何か手伝おうか？",
+  "pt": "Posso ajudar em alguma coisa?",
+  "ptSpoken": "Quer ajuda?"
+ },
+ {
+  "id": "sc-meal-20",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "これを食べるのは初めて",
+  "pt": "É a primeira vez que eu como isso."
+ },
+ {
+  "id": "sc-meal-21",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "朝ごはんは何？",
+  "pt": "O que tem de café da manhã?"
+ },
+ {
+  "id": "sc-meal-22",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "シュハスコ、楽しみ！",
+  "pt": "Estou animado para o churrasco!",
+  "ptSpoken": "Tô animado pro churrasco!"
+ },
+ {
+  "id": "sc-meal-23",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "お肉の焼き加減はどうする？",
+  "pt": "Qual é o ponto da carne?",
+  "ptSpoken": "Qual o ponto da carne?"
+ },
+ {
+  "id": "sc-meal-24",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "お肉はレアめが好き",
+  "pt": "Eu gosto da carne mal passada.",
+  "note": "ミディアムは ao ponto、よく焼きは bem passada"
+ },
+ {
+  "id": "sc-meal-25",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "ちょっとだけね",
+  "pt": "Só um pouquinho."
+ },
+ {
+  "id": "sc-meal-26",
+  "category": "scene",
+  "topic": "meal",
+  "ja": "ポン・デ・ケージョ、もう一個食べていい？",
+  "pt": "Posso comer mais um pão de queijo?"
+ },
+ {
+  "id": "sc-family-gathering-01",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "はじめまして",
+  "pt": "Muito prazer.",
+  "ptSpoken": "Prazer!"
+ },
+ {
+  "id": "sc-family-gathering-02",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "会えてとてもうれしいです",
+  "pt": "Estou muito feliz em conhecer vocês.",
+  "ptSpoken": "Tô muito feliz de conhecer vocês."
+ },
+ {
+  "id": "sc-family-gathering-03",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "招いてくれてありがとう",
+  "pt": "Obrigado pelo convite."
+ },
+ {
+  "id": "sc-family-gathering-04",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "すてきなお家ですね",
+  "pt": "A casa de vocês é muito bonita."
+ },
+ {
+  "id": "sc-family-gathering-05",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "お元気ですか？（年上の女性に）",
+  "pt": "Como a senhora está?",
+  "ptSpoken": "Tudo bem com a senhora?",
+  "note": "年上の男性には o senhor。親しくなったら você でOK"
+ },
+ {
+  "id": "sc-family-gathering-06",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "日本から来ました",
+  "pt": "Eu vim do Japão."
+ },
+ {
+  "id": "sc-family-gathering-07",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "ポルトガル語を勉強中です",
+  "pt": "Estou aprendendo português.",
+  "ptSpoken": "Tô aprendendo português."
+ },
+ {
+  "id": "sc-family-gathering-08",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "まだ少ししか話せません",
+  "pt": "Ainda falo pouco.",
+  "ptSpoken": "Ainda falo só um pouquinho."
+ },
+ {
+  "id": "sc-family-gathering-09",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "間違えたら直してください",
+  "pt": "Se eu errar, pode me corrigir."
+ },
+ {
+  "id": "sc-family-gathering-10",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "みんなで写真を撮ろう！",
+  "pt": "Vamos tirar uma foto!",
+  "ptSpoken": "Bora tirar uma foto!",
+  "note": "bora は vamos embora の短縮。「さあ〜しよう」"
+ },
+ {
+  "id": "sc-family-gathering-11",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "みなさん本当に優しいですね",
+  "pt": "Vocês são muito gentis.",
+  "ptSpoken": "Vocês são muito queridos."
+ },
+ {
+  "id": "sc-family-gathering-12",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "ここに座ってもいい？",
+  "pt": "Posso me sentar aqui?",
+  "ptSpoken": "Posso sentar aqui?"
+ },
+ {
+  "id": "sc-family-gathering-13",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "子どもたち、かわいいですね",
+  "pt": "As crianças são uma graça!"
+ },
+ {
+  "id": "sc-family-gathering-14",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "何歳？（子どもに）",
+  "pt": "Quantos anos você tem?"
+ },
+ {
+  "id": "sc-family-gathering-15",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "もう行かなくちゃ",
+  "pt": "Eu já tenho que ir.",
+  "ptSpoken": "Já tenho que ir."
+ },
+ {
+  "id": "sc-family-gathering-16",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "今日は本当に楽しかった",
+  "pt": "Hoje foi muito divertido.",
+  "ptSpoken": "Hoje foi muito bom, adorei!"
+ },
+ {
+  "id": "sc-family-gathering-17",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "また来ます",
+  "pt": "Vou voltar mais vezes."
+ },
+ {
+  "id": "sc-family-gathering-18",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "お誕生日おめでとう！",
+  "pt": "Feliz aniversário!",
+  "ptSpoken": "Parabéns!",
+  "note": "誕生日の歌は「Parabéns pra você」"
+ },
+ {
+  "id": "sc-family-gathering-19",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "メリークリスマス！",
+  "pt": "Feliz Natal!"
+ },
+ {
+  "id": "sc-family-gathering-20",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "あけましておめでとう！",
+  "pt": "Feliz Ano Novo!"
+ },
+ {
+  "id": "sc-family-gathering-21",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "いろいろありがとう",
+  "pt": "Obrigado por tudo!"
+ },
+ {
+  "id": "sc-family-gathering-22",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "どのサッカーチームを応援してるの？",
+  "pt": "Para qual time você torce?",
+  "ptSpoken": "Cê torce pra qual time?"
+ },
+ {
+  "id": "sc-family-gathering-23",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "気をつけてね（別れ際）",
+  "pt": "Vai com Deus!",
+  "note": "直訳は「神と共に行って」。別れ際の定番"
+ },
+ {
+  "id": "sc-family-gathering-24",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "みなさんによろしく",
+  "pt": "Mande um abraço para todos.",
+  "ptSpoken": "Manda um beijo pra todo mundo!"
+ },
+ {
+  "id": "sc-family-gathering-25",
+  "category": "scene",
+  "topic": "family-gathering",
+  "ja": "彼女のことを大切にします",
+  "pt": "Vou cuidar bem dela."
+ },
+ {
+  "id": "sc-video-call-01",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "聞こえる？",
+  "pt": "Você está me ouvindo?",
+  "ptSpoken": "Tá me ouvindo?"
+ },
+ {
+  "id": "sc-video-call-02",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "見える？",
+  "pt": "Você está me vendo?",
+  "ptSpoken": "Tá me vendo?"
+ },
+ {
+  "id": "sc-video-call-03",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "声が途切れてるよ",
+  "pt": "Sua voz está cortando.",
+  "ptSpoken": "Tá cortando."
+ },
+ {
+  "id": "sc-video-call-04",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "画面が固まった",
+  "pt": "A imagem travou.",
+  "ptSpoken": "Travou!"
+ },
+ {
+  "id": "sc-video-call-05",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "ネットの調子が悪い",
+  "pt": "A internet está ruim.",
+  "ptSpoken": "A internet tá ruim."
+ },
+ {
+  "id": "sc-video-call-06",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "かけ直すね",
+  "pt": "Vou ligar de novo.",
+  "ptSpoken": "Vou te ligar de novo."
+ },
+ {
+  "id": "sc-video-call-07",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "ミュートになってるよ",
+  "pt": "Você está no mudo.",
+  "ptSpoken": "Cê tá no mudo."
+ },
+ {
+  "id": "sc-video-call-08",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "カメラをつけて",
+  "pt": "Ligue a câmera.",
+  "ptSpoken": "Liga a câmera!"
+ },
+ {
+  "id": "sc-video-call-09",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "そっちは今何時？",
+  "pt": "Que horas são aí?"
+ },
+ {
+  "id": "sc-video-call-10",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "こっちは夜の10時だよ",
+  "pt": "Aqui são dez da noite."
+ },
+ {
+  "id": "sc-video-call-11",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "時差は12時間だね",
+  "pt": "A diferença de fuso é de doze horas.",
+  "note": "ブラジリア時間と日本の差は12時間"
+ },
+ {
+  "id": "sc-video-call-12",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "そっちの天気はどう？",
+  "pt": "Como está o tempo aí?",
+  "ptSpoken": "Como tá o tempo aí?"
+ },
+ {
+  "id": "sc-video-call-13",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "こっちは寒いよ",
+  "pt": "Aqui está frio.",
+  "ptSpoken": "Aqui tá frio."
+ },
+ {
+  "id": "sc-video-call-14",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "今日は何してた？",
+  "pt": "O que você fez hoje?",
+  "ptSpoken": "O que cê fez hoje?"
+ },
+ {
+  "id": "sc-video-call-15",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "元気そうだね",
+  "pt": "Você parece bem!",
+  "ptSpoken": "Cê parece bem!"
+ },
+ {
+  "id": "sc-video-call-16",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "そろそろ寝なきゃ",
+  "pt": "Eu preciso dormir.",
+  "ptSpoken": "Tenho que dormir."
+ },
+ {
+  "id": "sc-video-call-17",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "また明日話そう",
+  "pt": "Nos falamos amanhã.",
+  "ptSpoken": "A gente se fala amanhã."
+ },
+ {
+  "id": "sc-video-call-18",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "おやすみ、よく寝てね",
+  "pt": "Boa noite! Durma bem.",
+  "ptSpoken": "Boa noite, dorme bem!"
+ },
+ {
+  "id": "sc-video-call-19",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "ちょっと待って",
+  "pt": "Espere um pouco.",
+  "ptSpoken": "Peraí!",
+  "note": "peraí は espera aí の短縮"
+ },
+ {
+  "id": "sc-video-call-20",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "よく聞こえない",
+  "pt": "Não estou ouvindo direito.",
+  "ptSpoken": "Não tô ouvindo direito."
+ },
+ {
+  "id": "sc-video-call-21",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "みんなに会いたいな",
+  "pt": "Estou com saudade de todo mundo.",
+  "ptSpoken": "Tô com saudade de todo mundo."
+ },
+ {
+  "id": "sc-video-call-22",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "お母さんはそこにいる？",
+  "pt": "A sua mãe está aí?",
+  "ptSpoken": "Sua mãe tá aí?"
+ },
+ {
+  "id": "sc-video-call-23",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "画面を共有するね",
+  "pt": "Vou compartilhar a tela."
+ },
+ {
+  "id": "sc-video-call-24",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "充電が切れそう",
+  "pt": "Minha bateria está acabando.",
+  "ptSpoken": "Minha bateria tá acabando."
+ },
+ {
+  "id": "sc-video-call-25",
+  "category": "scene",
+  "topic": "video-call",
+  "ja": "じゃあね、またね",
+  "pt": "Tchau, até mais!",
+  "ptSpoken": "Tchau, beijo!",
+  "note": "家族や親しい人には beijo（キス）で締めるのが普通"
+ },
+ {
+  "id": "sc-feelings-01",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "愛してる",
+  "pt": "Eu te amo."
+ },
+ {
+  "id": "sc-feelings-02",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "会いたい（恋しい）",
+  "pt": "Estou com saudade de você.",
+  "ptSpoken": "Tô com saudade de você.",
+  "note": "saudade は「会えなくて寂しい」気持ち"
+ },
+ {
+  "id": "sc-feelings-03",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "君といると幸せ",
+  "pt": "Sou feliz com você."
+ },
+ {
+  "id": "sc-feelings-04",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "大好きだよ",
+  "pt": "Eu adoro você.",
+  "ptSpoken": "Te adoro!"
+ },
+ {
+  "id": "sc-feelings-05",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "うれしい！",
+  "pt": "Estou feliz!",
+  "ptSpoken": "Tô feliz!"
+ },
+ {
+  "id": "sc-feelings-06",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "疲れた",
+  "pt": "Estou cansado.",
+  "ptSpoken": "Tô cansado.",
+  "note": "くたくたなら Tô morto."
+ },
+ {
+  "id": "sc-feelings-07",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "悲しい",
+  "pt": "Estou triste.",
+  "ptSpoken": "Tô triste."
+ },
+ {
+  "id": "sc-feelings-08",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "心配しないで",
+  "pt": "Não se preocupe.",
+  "ptSpoken": "Não se preocupa."
+ },
+ {
+  "id": "sc-feelings-09",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "ごめんね",
+  "pt": "Desculpe.",
+  "ptSpoken": "Desculpa."
+ },
+ {
+  "id": "sc-feelings-10",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "怒ってる？（彼女に）",
+  "pt": "Você está brava comigo?",
+  "ptSpoken": "Cê tá brava comigo?",
+  "note": "男性には bravo"
+ },
+ {
+  "id": "sc-feelings-11",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "ありがとう、すごく助かった",
+  "pt": "Obrigado, você me ajudou muito.",
+  "ptSpoken": "Valeu, me ajudou muito!"
+ },
+ {
+  "id": "sc-feelings-12",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "きれいだね（彼女に）",
+  "pt": "Você está linda.",
+  "ptSpoken": "Cê tá linda!"
+ },
+ {
+  "id": "sc-feelings-13",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "君を誇りに思う",
+  "pt": "Tenho orgulho de você."
+ },
+ {
+  "id": "sc-feelings-14",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "君と一緒にいたい",
+  "pt": "Quero ficar com você."
+ },
+ {
+  "id": "sc-feelings-15",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "楽しみで待ちきれない",
+  "pt": "Estou ansioso.",
+  "ptSpoken": "Tô ansioso!",
+  "note": "ansioso は「不安」より「待ちきれない」の意味でよく使う"
+ },
+ {
+  "id": "sc-feelings-16",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "びっくりした！",
+  "pt": "Que susto!"
+ },
+ {
+  "id": "sc-feelings-17",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "大丈夫？",
+  "pt": "Você está bem?",
+  "ptSpoken": "Cê tá bem?"
+ },
+ {
+  "id": "sc-feelings-18",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "緊張してる",
+  "pt": "Estou nervoso.",
+  "ptSpoken": "Tô nervoso.",
+  "note": "nervoso は「緊張」と「イライラ」の両方の意味がある"
+ },
+ {
+  "id": "sc-feelings-19",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "もういいよ、気にしないで",
+  "pt": "Deixe para lá.",
+  "ptSpoken": "Deixa pra lá."
+ },
+ {
+  "id": "sc-feelings-20",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "ハグして",
+  "pt": "Me dê um abraço.",
+  "ptSpoken": "Me dá um abraço."
+ },
+ {
+  "id": "sc-feelings-21",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "君のおかげだよ",
+  "pt": "Graças a você."
+ },
+ {
+  "id": "sc-feelings-22",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "寂しかった",
+  "pt": "Senti sua falta."
+ },
+ {
+  "id": "sc-feelings-23",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "退屈だなあ",
+  "pt": "Estou entediado.",
+  "ptSpoken": "Que tédio!"
+ },
+ {
+  "id": "sc-feelings-24",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "最高の気分！",
+  "pt": "Estou me sentindo ótimo!",
+  "ptSpoken": "Tô me sentindo ótimo!"
+ },
+ {
+  "id": "sc-feelings-25",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "ずっと一緒にいようね",
+  "pt": "Vamos ficar juntos para sempre.",
+  "ptSpoken": "Vamos ficar juntos pra sempre."
+ },
+ {
+  "id": "sc-feelings-26",
+  "category": "scene",
+  "topic": "feelings",
+  "ja": "気持ちをうまく言えない",
+  "pt": "Não sei explicar o que eu sinto."
+ },
+ {
+  "id": "sc-japan-life-01",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本に住んでいます",
+  "pt": "Eu moro no Japão."
+ },
+ {
+  "id": "sc-japan-life-02",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本は今、冬です",
+  "pt": "Agora é inverno no Japão."
+ },
+ {
+  "id": "sc-japan-life-03",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本とブラジルは季節が逆だね",
+  "pt": "As estações do Japão e do Brasil são ao contrário."
+ },
+ {
+  "id": "sc-japan-life-04",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本ではみんなよく電車に乗る",
+  "pt": "No Japão, as pessoas andam muito de trem."
+ },
+ {
+  "id": "sc-japan-life-05",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "電車はすごく時間に正確",
+  "pt": "Os trens são muito pontuais."
+ },
+ {
+  "id": "sc-japan-life-06",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本の家は小さい",
+  "pt": "As casas no Japão são pequenas."
+ },
+ {
+  "id": "sc-japan-life-07",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "家の中では靴を脱ぎます",
+  "pt": "Nós tiramos os sapatos dentro de casa.",
+  "ptSpoken": "A gente tira o sapato dentro de casa."
+ },
+ {
+  "id": "sc-japan-life-08",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "お寿司は好き？",
+  "pt": "Você gosta de sushi?",
+  "ptSpoken": "Cê gosta de sushi?"
+ },
+ {
+  "id": "sc-japan-life-09",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本の寿司はブラジルのと違うよ",
+  "pt": "O sushi do Japão é diferente do brasileiro.",
+  "note": "ブラジルの寿司はクリームチーズやフルーツ入りが多い"
+ },
+ {
+  "id": "sc-japan-life-10",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "ラーメンが大好き",
+  "pt": "Eu adoro lámen."
+ },
+ {
+  "id": "sc-japan-life-11",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本はとても安全です",
+  "pt": "O Japão é muito seguro."
+ },
+ {
+  "id": "sc-japan-life-12",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "コンビニは24時間開いてる",
+  "pt": "As lojas de conveniência abrem vinte e quatro horas."
+ },
+ {
+  "id": "sc-japan-life-13",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "桜がとてもきれい",
+  "pt": "As flores de cerejeira são lindas."
+ },
+ {
+  "id": "sc-japan-life-14",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "夏はすごく暑くて蒸し暑い",
+  "pt": "O verão é muito quente e úmido."
+ },
+ {
+  "id": "sc-japan-life-15",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本は地震が多い",
+  "pt": "Há muitos terremotos no Japão.",
+  "ptSpoken": "Tem muito terremoto no Japão.",
+  "note": "話し言葉では「ある」に haver ではなく ter を使う"
+ },
+ {
+  "id": "sc-japan-life-16",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "温泉に行きたい？",
+  "pt": "Você quer ir a uma fonte termal?",
+  "ptSpoken": "Quer ir num onsen?",
+  "note": "温泉は fonte termal。onsen で通じる人も多い"
+ },
+ {
+  "id": "sc-japan-life-17",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本に遊びに来てね",
+  "pt": "Venha visitar o Japão!",
+  "ptSpoken": "Vem pro Japão!"
+ },
+ {
+  "id": "sc-japan-life-18",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "いろいろ案内するよ",
+  "pt": "Eu te mostro tudo."
+ },
+ {
+  "id": "sc-japan-life-19",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本語で「ありがとう」は「arigatô」",
+  "pt": "Em japonês, \"obrigado\" é \"arigatô\"."
+ },
+ {
+  "id": "sc-japan-life-20",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本人はシャイな人が多い",
+  "pt": "Muitos japoneses são tímidos."
+ },
+ {
+  "id": "sc-japan-life-21",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "ブラジルと日本はけっこう違う",
+  "pt": "O Brasil e o Japão são bem diferentes."
+ },
+ {
+  "id": "sc-japan-life-22",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "ゴミの分別が厳しい",
+  "pt": "A separação do lixo é bem rigorosa."
+ },
+ {
+  "id": "sc-japan-life-23",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本にはブラジル人もたくさん住んでいる",
+  "pt": "Muitos brasileiros moram no Japão."
+ },
+ {
+  "id": "sc-japan-life-24",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "日本ではチップを払わない",
+  "pt": "No Japão, não se dá gorjeta."
+ },
+ {
+  "id": "sc-japan-life-25",
+  "category": "scene",
+  "topic": "japan-life",
+  "ja": "ここから富士山が見えるよ",
+  "pt": "Dá para ver o Monte Fuji daqui.",
+  "ptSpoken": "Dá pra ver o Monte Fuji daqui."
+ },
+ {
+  "id": "sc-work-study-01",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "仕事は何をしてるの？",
+  "pt": "Você trabalha com o quê?",
+  "ptSpoken": "Cê trabalha com o quê?"
+ },
+ {
+  "id": "sc-work-study-02",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "会社で働いています",
+  "pt": "Eu trabalho numa empresa."
+ },
+ {
+  "id": "sc-work-study-03",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "大学生です",
+  "pt": "Eu sou estudante universitário.",
+  "ptSpoken": "Eu faço faculdade."
+ },
+ {
+  "id": "sc-work-study-04",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "何を勉強してるの？",
+  "pt": "O que você estuda?",
+  "ptSpoken": "Cê estuda o quê?"
+ },
+ {
+  "id": "sc-work-study-05",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "IT関係の仕事をしています",
+  "pt": "Eu trabalho com tecnologia."
+ },
+ {
+  "id": "sc-work-study-06",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "今日は仕事がバタバタだった",
+  "pt": "Hoje o trabalho estava corrido.",
+  "ptSpoken": "Hoje o trabalho tava corrido.",
+  "note": "corrido＝忙しい（話し言葉）"
+ },
+ {
+  "id": "sc-work-study-07",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "残業した",
+  "pt": "Eu fiz hora extra."
+ },
+ {
+  "id": "sc-work-study-08",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "明日は休み",
+  "pt": "Amanhã eu estou de folga.",
+  "ptSpoken": "Amanhã tô de folga."
+ },
+ {
+  "id": "sc-work-study-09",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "試験がある",
+  "pt": "Eu tenho prova."
+ },
+ {
+  "id": "sc-work-study-10",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "レポートを書かなきゃ",
+  "pt": "Tenho que escrever um trabalho.",
+  "note": "大学のレポートは trabalho"
+ },
+ {
+  "id": "sc-work-study-11",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "上司が厳しい",
+  "pt": "Meu chefe é exigente."
+ },
+ {
+  "id": "sc-work-study-12",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "同僚と飲みに行った",
+  "pt": "Fui beber com os colegas de trabalho.",
+  "ptSpoken": "Saí pra beber com o pessoal do trampo.",
+  "note": "trampo＝仕事（スラング）"
+ },
+ {
+  "id": "sc-work-study-13",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "今日は在宅勤務",
+  "pt": "Hoje estou trabalhando de casa.",
+  "ptSpoken": "Hoje tô de home office."
+ },
+ {
+  "id": "sc-work-study-14",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "これから会議がある",
+  "pt": "Eu tenho uma reunião agora.",
+  "ptSpoken": "Tenho reunião agora."
+ },
+ {
+  "id": "sc-work-study-15",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "ちょうど仕事が終わった",
+  "pt": "Acabei de sair do trabalho."
+ },
+ {
+  "id": "sc-work-study-16",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "何時に仕事終わる？",
+  "pt": "Que horas você sai do trabalho?",
+  "ptSpoken": "Que horas cê sai do trabalho?"
+ },
+ {
+  "id": "sc-work-study-17",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "卒業はいつ？",
+  "pt": "Quando você se forma?",
+  "ptSpoken": "Cê se forma quando?"
+ },
+ {
+  "id": "sc-work-study-18",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "2月に休みを取るよ",
+  "pt": "Vou tirar férias em fevereiro."
+ },
+ {
+  "id": "sc-work-study-19",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "仕事は好き？",
+  "pt": "Você gosta do seu trabalho?",
+  "ptSpoken": "Cê gosta do seu trabalho?"
+ },
+ {
+  "id": "sc-work-study-20",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "がんばって！",
+  "pt": "Boa sorte!",
+  "ptSpoken": "Força!",
+  "note": "「がんばって」にぴったりの言葉はない。応援なら Força!、試験前なら Boa sorte!"
+ },
+ {
+  "id": "sc-work-study-21",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "通勤に1時間かかる",
+  "pt": "Levo uma hora para chegar ao trabalho.",
+  "ptSpoken": "Levo uma hora pra chegar no trabalho."
+ },
+ {
+  "id": "sc-work-study-22",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "転職を考えてる",
+  "pt": "Estou pensando em mudar de emprego.",
+  "ptSpoken": "Tô pensando em mudar de emprego."
+ },
+ {
+  "id": "sc-work-study-23",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "今日は授業がある",
+  "pt": "Tenho aula hoje."
+ },
+ {
+  "id": "sc-work-study-24",
+  "category": "scene",
+  "topic": "work-study",
+  "ja": "締め切りが近い",
+  "pt": "O prazo está chegando.",
+  "ptSpoken": "O prazo tá chegando."
+ },
+ {
+  "id": "sc-shopping-travel-01",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "いくらですか？",
+  "pt": "Quanto custa?",
+  "ptSpoken": "Quanto é?"
+ },
+ {
+  "id": "sc-shopping-travel-02",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "高いね",
+  "pt": "Está caro.",
+  "ptSpoken": "Tá caro!"
+ },
+ {
+  "id": "sc-shopping-travel-03",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "安くしてもらえますか？",
+  "pt": "Pode fazer um desconto?",
+  "ptSpoken": "Faz um desconto?"
+ },
+ {
+  "id": "sc-shopping-travel-04",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "カードで払えますか？",
+  "pt": "Posso pagar com cartão?"
+ },
+ {
+  "id": "sc-shopping-travel-05",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "Pixで払えますか？",
+  "pt": "Aceita Pix?",
+  "note": "Pix はブラジルで主流の即時送金"
+ },
+ {
+  "id": "sc-shopping-travel-06",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "見ているだけです",
+  "pt": "Só estou olhando, obrigado.",
+  "ptSpoken": "Só tô olhando, obrigado."
+ },
+ {
+  "id": "sc-shopping-travel-07",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "これにします",
+  "pt": "Vou levar este.",
+  "ptSpoken": "Vou levar esse."
+ },
+ {
+  "id": "sc-shopping-travel-08",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "ほかの色はありますか？",
+  "pt": "Tem em outra cor?"
+ },
+ {
+  "id": "sc-shopping-travel-09",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "Mサイズはありますか？",
+  "pt": "Tem tamanho M?"
+ },
+ {
+  "id": "sc-shopping-travel-10",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "袋はいりません",
+  "pt": "Não precisa de sacola."
+ },
+ {
+  "id": "sc-shopping-travel-11",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "トイレはどこですか？",
+  "pt": "Onde fica o banheiro?"
+ },
+ {
+  "id": "sc-shopping-travel-12",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "地下鉄の駅はどこですか？",
+  "pt": "Onde fica a estação de metrô?"
+ },
+ {
+  "id": "sc-shopping-travel-13",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "ここからどのくらいかかる？",
+  "pt": "Quanto tempo leva daqui?",
+  "ptSpoken": "Leva quanto tempo daqui?"
+ },
+ {
+  "id": "sc-shopping-travel-14",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "Uberを呼ぼう",
+  "pt": "Vamos chamar um Uber.",
+  "ptSpoken": "Bora chamar um Uber."
+ },
+ {
+  "id": "sc-shopping-travel-15",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "ここで止めてください",
+  "pt": "Pode parar aqui, por favor."
+ },
+ {
+  "id": "sc-shopping-travel-16",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "まっすぐ行って右に曲がって",
+  "pt": "Siga reto e vire à direita.",
+  "ptSpoken": "Vai reto e vira à direita."
+ },
+ {
+  "id": "sc-shopping-travel-17",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "道に迷った",
+  "pt": "Estou perdido.",
+  "ptSpoken": "Tô perdido."
+ },
+ {
+  "id": "sc-shopping-travel-18",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "遠い？近い？",
+  "pt": "É longe ou perto?"
+ },
+ {
+  "id": "sc-shopping-travel-19",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "空港までお願いします",
+  "pt": "Para o aeroporto, por favor.",
+  "ptSpoken": "Pro aeroporto, por favor."
+ },
+ {
+  "id": "sc-shopping-travel-20",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "レシートをもらえますか？",
+  "pt": "Pode me dar a nota?"
+ },
+ {
+  "id": "sc-shopping-travel-21",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "お会計をお願いします",
+  "pt": "A conta, por favor.",
+  "ptSpoken": "Me traz a conta, por favor?"
+ },
+ {
+  "id": "sc-shopping-travel-22",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "ビーチに行こう！",
+  "pt": "Vamos à praia!",
+  "ptSpoken": "Bora pra praia!"
+ },
+ {
+  "id": "sc-shopping-travel-23",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "何時に開きますか？",
+  "pt": "Que horas abre?"
+ },
+ {
+  "id": "sc-shopping-travel-24",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "ここは安全？",
+  "pt": "Aqui é seguro?"
+ },
+ {
+  "id": "sc-shopping-travel-25",
+  "category": "scene",
+  "topic": "shopping-travel",
+  "ja": "スーパーに行ってくる",
+  "pt": "Vou ao mercado.",
+  "ptSpoken": "Vou no mercado.",
+  "note": "話し言葉では ir ao ではなく ir no / na が普通"
+ },
+ {
+  "id": "az-reaction-01",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "すごい！／えー！",
+  "pt": "Nossa!",
+  "note": "驚き・感心・あきれ、何にでも使える"
+ },
+ {
+  "id": "az-reaction-02",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "本当？",
+  "pt": "Sério?"
+ },
+ {
+  "id": "az-reaction-03",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "いいね！",
+  "pt": "Que legal!"
+ },
+ {
+  "id": "az-reaction-04",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "よかった！",
+  "pt": "Que bom!"
+ },
+ {
+  "id": "az-reaction-05",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "残念！",
+  "pt": "Que pena!"
+ },
+ {
+  "id": "az-reaction-06",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "うわ、マジか",
+  "pt": "Caramba!"
+ },
+ {
+  "id": "az-reaction-07",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "信じられない！",
+  "pt": "Não acredito!"
+ },
+ {
+  "id": "az-reaction-08",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "確かに",
+  "pt": "Verdade."
+ },
+ {
+  "id": "az-reaction-09",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "そうなんだよね",
+  "pt": "Pois é.",
+  "note": "同意・あいまいな相づちの定番"
+ },
+ {
+  "id": "az-reaction-10",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "もちろん！",
+  "pt": "Com certeza!"
+ },
+ {
+  "id": "az-reaction-11",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "当然！",
+  "pt": "Claro!"
+ },
+ {
+  "id": "az-reaction-12",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "わかった、OK",
+  "pt": "Está bom.",
+  "ptSpoken": "Tá bom."
+ },
+ {
+  "id": "az-reaction-13",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "了解！",
+  "pt": "Beleza!",
+  "note": "「元気？」の Beleza? にも使う"
+ },
+ {
+  "id": "az-reaction-14",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "とんでもない（お礼に対して）",
+  "pt": "Imagina!"
+ },
+ {
+  "id": "az-reaction-15",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "どういたしまして",
+  "pt": "De nada."
+ },
+ {
+  "id": "az-reaction-16",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "まさにそれ！",
+  "pt": "Exatamente!"
+ },
+ {
+  "id": "az-reaction-17",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "おいしそう！／最高！",
+  "pt": "Que delícia!"
+ },
+ {
+  "id": "az-reaction-18",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "かわいそうに",
+  "pt": "Coitadinho!",
+  "ptSpoken": "Tadinho!",
+  "note": "女性には tadinha"
+ },
+ {
+  "id": "az-reaction-19",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "おっと！／あらら",
+  "pt": "Eita!"
+ },
+ {
+  "id": "az-reaction-20",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "懐かしい！／会いたいね",
+  "pt": "Que saudade!"
+ },
+ {
+  "id": "az-reaction-21",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "そうなの？",
+  "pt": "É mesmo?"
+ },
+ {
+  "id": "az-reaction-22",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "ほんとそれ（言わないで）",
+  "pt": "Nem me fale!"
+ },
+ {
+  "id": "az-reaction-23",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "冗談だよ",
+  "pt": "Estou brincando!",
+  "ptSpoken": "Tô brincando!"
+ },
+ {
+  "id": "az-reaction-24",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "おもしろい（笑える）",
+  "pt": "Que engraçado!"
+ },
+ {
+  "id": "az-reaction-25",
+  "category": "aizuchi",
+  "topic": "reaction",
+  "ja": "ありがとう！",
+  "pt": "Obrigado!",
+  "ptSpoken": "Valeu!",
+  "note": "valeu はくだけた「ありがとう」"
+ },
+ {
+  "id": "az-clarify-01",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "どういうこと？",
+  "pt": "Como assim?"
+ },
+ {
+  "id": "az-clarify-02",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "もっとゆっくり、もう一度言ってもらえますか？",
+  "pt": "Pode repetir mais devagar?"
+ },
+ {
+  "id": "az-clarify-03",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "もう一回言って？",
+  "pt": "Pode repetir?",
+  "ptSpoken": "Fala de novo?"
+ },
+ {
+  "id": "az-clarify-04",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "それってどういう意味？",
+  "pt": "O que significa isso?",
+  "ptSpoken": "Que que significa isso?"
+ },
+ {
+  "id": "az-clarify-05",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "わからなかった",
+  "pt": "Não entendi."
+ },
+ {
+  "id": "az-clarify-06",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "ポルトガル語でなんて言うの？",
+  "pt": "Como se diz isso em português?"
+ },
+ {
+  "id": "az-clarify-07",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "ゆっくり話してくれる？",
+  "pt": "Pode falar mais devagar?",
+  "ptSpoken": "Fala mais devagar?"
+ },
+ {
+  "id": "az-clarify-08",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "ごめん、何？（聞き返し）",
+  "pt": "Desculpe, o quê?",
+  "ptSpoken": "Oi?",
+  "note": "聞き返しの「はい？」は Oi?"
+ },
+ {
+  "id": "az-clarify-09",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "わかった！",
+  "pt": "Entendi!"
+ },
+ {
+  "id": "az-clarify-10",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "意味通じてる？",
+  "pt": "Faz sentido?"
+ },
+ {
+  "id": "az-clarify-11",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "どう書くの？",
+  "pt": "Como se escreve?",
+  "ptSpoken": "Como escreve?"
+ },
+ {
+  "id": "az-clarify-12",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "これで合ってる？",
+  "pt": "Está certo?",
+  "ptSpoken": "Tá certo?"
+ },
+ {
+  "id": "az-clarify-13",
+  "category": "aizuchi",
+  "topic": "clarify",
+  "ja": "私の言い方、合ってる？",
+  "pt": "Estou falando certo?",
+  "ptSpoken": "Tô falando certo?"
+ },
+ {
+  "id": "az-filler-01",
+  "category": "aizuchi",
+  "topic": "filler",
+  "ja": "〜だよね？",
+  "pt": "Não é?",
+  "ptSpoken": "Né?",
+  "note": "文末に付けて同意を求める。会話中ずっと出てくる"
+ },
+ {
+  "id": "az-filler-02",
+  "category": "aizuchi",
+  "topic": "filler",
+  "ja": "えっと、じゃあ…",
+  "pt": "Então..."
+ },
+ {
+  "id": "az-filler-03",
+  "category": "aizuchi",
+  "topic": "filler",
+  "ja": "なんていうか…",
+  "pt": "Tipo..."
+ },
+ {
+  "id": "az-filler-04",
+  "category": "aizuchi",
+  "topic": "filler",
+  "ja": "ちょっと考えさせて",
+  "pt": "Deixe-me ver...",
+  "ptSpoken": "Deixa eu ver..."
+ },
+ {
+  "id": "az-filler-05",
+  "category": "aizuchi",
+  "topic": "filler",
+  "ja": "わかるでしょ？",
+  "pt": "Você sabe?",
+  "ptSpoken": "Sabe?"
+ },
+ {
+  "id": "az-filler-06",
+  "category": "aizuchi",
+  "topic": "filler",
+  "ja": "まあ…",
+  "pt": "Bom..."
+ },
+ {
+  "id": "fm-relatives-01",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "彼女（恋人）",
+  "pt": "a namorada",
+  "note": "彼氏は o namorado"
+ },
+ {
+  "id": "fm-relatives-02",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "婚約者（女性）",
+  "pt": "a noiva",
+  "note": "男性は o noivo"
+ },
+ {
+  "id": "fm-relatives-03",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "妻",
+  "pt": "a esposa",
+  "ptSpoken": "a mulher",
+  "note": "話し言葉では minha mulher も普通"
+ },
+ {
+  "id": "fm-relatives-04",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "義母（妻・恋人の母）",
+  "pt": "a sogra"
+ },
+ {
+  "id": "fm-relatives-05",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "義父（妻・恋人の父）",
+  "pt": "o sogro"
+ },
+ {
+  "id": "fm-relatives-06",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "義理の兄弟",
+  "pt": "o cunhado"
+ },
+ {
+  "id": "fm-relatives-07",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "義理の姉妹",
+  "pt": "a cunhada"
+ },
+ {
+  "id": "fm-relatives-08",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "母",
+  "pt": "a mãe"
+ },
+ {
+  "id": "fm-relatives-09",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "父",
+  "pt": "o pai"
+ },
+ {
+  "id": "fm-relatives-10",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "両親",
+  "pt": "os pais",
+  "note": "pais は「父親たち」ではなく「両親」"
+ },
+ {
+  "id": "fm-relatives-11",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "兄",
+  "pt": "o irmão mais velho"
+ },
+ {
+  "id": "fm-relatives-12",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "妹",
+  "pt": "a irmã mais nova"
+ },
+ {
+  "id": "fm-relatives-13",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "祖母",
+  "pt": "a avó",
+  "ptSpoken": "a vó",
+  "note": "呼びかけは vovó / vó"
+ },
+ {
+  "id": "fm-relatives-14",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "祖父",
+  "pt": "o avô",
+  "ptSpoken": "o vô",
+  "note": "呼びかけは vovô / vô"
+ },
+ {
+  "id": "fm-relatives-15",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "おじ",
+  "pt": "o tio"
+ },
+ {
+  "id": "fm-relatives-16",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "おば",
+  "pt": "a tia"
+ },
+ {
+  "id": "fm-relatives-17",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "いとこ（男性）",
+  "pt": "o primo"
+ },
+ {
+  "id": "fm-relatives-18",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "いとこ（女性）",
+  "pt": "a prima"
+ },
+ {
+  "id": "fm-relatives-19",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "甥",
+  "pt": "o sobrinho"
+ },
+ {
+  "id": "fm-relatives-20",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "姪",
+  "pt": "a sobrinha"
+ },
+ {
+  "id": "fm-relatives-21",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "息子",
+  "pt": "o filho"
+ },
+ {
+  "id": "fm-relatives-22",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "娘",
+  "pt": "a filha"
+ },
+ {
+  "id": "fm-relatives-23",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "孫",
+  "pt": "o neto",
+  "note": "女の子の孫は a neta"
+ },
+ {
+  "id": "fm-relatives-24",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "家族",
+  "pt": "a família"
+ },
+ {
+  "id": "fm-relatives-25",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "親戚",
+  "pt": "os parentes",
+  "note": "parente は「親（おや）」ではなく「親戚」"
+ },
+ {
+  "id": "fm-relatives-26",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "名付け親（男性）",
+  "pt": "o padrinho",
+  "note": "ブラジルでは洗礼の名付け親との関係が強い"
+ },
+ {
+  "id": "fm-relatives-27",
+  "category": "family",
+  "topic": "relatives",
+  "ja": "名付け親（女性）",
+  "pt": "a madrinha"
+ },
+ {
+  "id": "fm-family-talk-01",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "こちらは彼女のお母さんです",
+  "pt": "Esta é a mãe da minha namorada.",
+  "ptSpoken": "Essa é a mãe da minha namorada."
+ },
+ {
+  "id": "fm-family-talk-02",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "兄弟は何人いるの？",
+  "pt": "Quantos irmãos você tem?",
+  "ptSpoken": "Cê tem quantos irmãos?"
+ },
+ {
+  "id": "fm-family-talk-03",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "私は一人っ子です",
+  "pt": "Sou filho único."
+ },
+ {
+  "id": "fm-family-talk-04",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "兄が一人います",
+  "pt": "Tenho um irmão mais velho."
+ },
+ {
+  "id": "fm-family-talk-05",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "家族は何人？",
+  "pt": "Quantas pessoas tem na sua família?"
+ },
+ {
+  "id": "fm-family-talk-06",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "家族のみなさんは元気？",
+  "pt": "Como está a família?",
+  "ptSpoken": "E a família, tudo bem?"
+ },
+ {
+  "id": "fm-family-talk-07",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "お義母さんの料理が大好き",
+  "pt": "Adoro a comida da minha sogra."
+ },
+ {
+  "id": "fm-family-talk-08",
+  "category": "family",
+  "topic": "family-talk",
+  "ja": "いとこがたくさんいるね",
+  "pt": "Você tem muitos primos!",
+  "ptSpoken": "Cê tem muito primo!"
+ },
+ {
+  "id": "vb-ser-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "私は日本人です",
+  "pt": "Eu {sou} japonês.",
+  "choices": [
+   "sou",
+   "é",
+   "são",
+   "somos"
+  ],
+  "verb": "ser",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-ser-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "あなたはとても優しいね",
+  "pt": "Você {é} muito gentil.",
+  "ptSpoken": "Cê {é} muito gentil.",
+  "choices": [
+   "é",
+   "sou",
+   "são",
+   "está"
+  ],
+  "verb": "ser",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-ser-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らはサンパウロ出身です",
+  "pt": "Eles {são} de São Paulo.",
+  "choices": [
+   "são",
+   "é",
+   "somos",
+   "estão"
+  ],
+  "verb": "ser",
+  "tense": "present",
+  "person": "eles"
+ },
+ {
+  "id": "vb-ser-04",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "私はとても温かく迎えられた",
+  "pt": "Eu {fui} muito bem recebido.",
+  "choices": [
+   "fui",
+   "foi",
+   "sou",
+   "foram"
+  ],
+  "verb": "ser",
+  "tense": "past",
+  "person": "eu"
+ },
+ {
+  "id": "vb-ser-05",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "日本ではあなたは大歓迎されるよ",
+  "pt": "Você {vai ser} muito bem-vindo no Japão.",
+  "ptSpoken": "Cê {vai ser} muito bem-vindo no Japão.",
+  "choices": [
+   "vai ser",
+   "vou ser",
+   "foi",
+   "é"
+  ],
+  "verb": "ser",
+  "tense": "future",
+  "person": "você"
+ },
+ {
+  "id": "vb-estar-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "疲れてる",
+  "pt": "Eu {estou} cansado.",
+  "ptSpoken": "Eu {tô} cansado.",
+  "note": "話し言葉では estou → tô",
+  "choices": [
+   "estou",
+   "tô",
+   "está",
+   "estão"
+  ],
+  "verb": "estar",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-estar-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "どこにいるの？",
+  "pt": "Onde você {está}?",
+  "ptSpoken": "Onde cê {tá}?",
+  "choices": [
+   "está",
+   "tá",
+   "estou",
+   "estão"
+  ],
+  "verb": "estar",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-estar-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "私たちは家にいるよ",
+  "pt": "Nós {estamos} em casa.",
+  "ptSpoken": "A gente {tá} em casa.",
+  "note": "a gente は3人称単数の形（está / tá）",
+  "choices": [
+   "estamos",
+   "tá",
+   "estão",
+   "estou"
+  ],
+  "verb": "estar",
+  "tense": "present",
+  "person": "a gente"
+ },
+ {
+  "id": "vb-estar-04",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らは元気です",
+  "pt": "Eles {estão} bem.",
+  "ptSpoken": "Eles {tão} bem.",
+  "choices": [
+   "estão",
+   "tão",
+   "está",
+   "estamos"
+  ],
+  "verb": "estar",
+  "tense": "present",
+  "person": "eles"
+ },
+ {
+  "id": "vb-estar-05",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "明日は家にいるよ",
+  "pt": "Amanhã eu {vou estar} em casa.",
+  "choices": [
+   "vou estar",
+   "estou",
+   "vai estar",
+   "estive"
+  ],
+  "verb": "estar",
+  "tense": "future",
+  "person": "eu"
+ },
+ {
+  "id": "vb-ter-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "時間がない",
+  "pt": "Eu não {tenho} tempo.",
+  "choices": [
+   "tenho",
+   "tem",
+   "têm",
+   "temos"
+  ],
+  "verb": "ter",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-ter-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "兄弟はいる？",
+  "pt": "Você {tem} irmãos?",
+  "ptSpoken": "Cê {tem} irmãos?",
+  "choices": [
+   "tem",
+   "tenho",
+   "têm",
+   "teve"
+  ],
+  "verb": "ter",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-ter-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "私たちは犬を飼ってる",
+  "pt": "Nós {temos} um cachorro.",
+  "ptSpoken": "A gente {tem} um cachorro.",
+  "choices": [
+   "temos",
+   "tem",
+   "têm",
+   "tenho"
+  ],
+  "verb": "ter",
+  "tense": "present",
+  "person": "a gente"
+ },
+ {
+  "id": "vb-ter-04",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "昨日は試験があった",
+  "pt": "Ontem eu {tive} prova.",
+  "choices": [
+   "tive",
+   "tenho",
+   "teve",
+   "tem"
+  ],
+  "verb": "ter",
+  "tense": "past",
+  "person": "eu"
+ },
+ {
+  "id": "vb-ter-05",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らに赤ちゃんが生まれた",
+  "pt": "Eles {tiveram} um bebê.",
+  "choices": [
+   "tiveram",
+   "têm",
+   "teve",
+   "tem"
+  ],
+  "verb": "ter",
+  "tense": "past",
+  "person": "eles"
+ },
+ {
+  "id": "vb-ir-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "毎日大学に行く",
+  "pt": "Eu {vou} para a faculdade todo dia.",
+  "ptSpoken": "Eu {vou} pra faculdade todo dia.",
+  "choices": [
+   "vou",
+   "vai",
+   "vão",
+   "fui"
+  ],
+  "verb": "ir",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-ir-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "週末はビーチに行くよ",
+  "pt": "Nós {vamos} à praia no fim de semana.",
+  "ptSpoken": "A gente {vai} pra praia no fim de semana.",
+  "choices": [
+   "vamos",
+   "vai",
+   "vão",
+   "vou"
+  ],
+  "verb": "ir",
+  "tense": "present",
+  "person": "a gente"
+ },
+ {
+  "id": "vb-ir-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "昨日スーパーに行った",
+  "pt": "Ontem eu {fui} ao mercado.",
+  "ptSpoken": "Ontem eu {fui} no mercado.",
+  "note": "ir の過去形は ser の過去形と同じ形",
+  "choices": [
+   "fui",
+   "foi",
+   "vou",
+   "foram"
+  ],
+  "verb": "ir",
+  "tense": "past",
+  "person": "eu"
+ },
+ {
+  "id": "vb-ir-04",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "日本に行ったことある？",
+  "pt": "Você já {foi} ao Japão?",
+  "ptSpoken": "Cê já {foi} pro Japão?",
+  "choices": [
+   "foi",
+   "fui",
+   "vai",
+   "foram"
+  ],
+  "verb": "ir",
+  "tense": "past",
+  "person": "você"
+ },
+ {
+  "id": "vb-ir-05",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らは昨日帰った",
+  "pt": "Eles {foram} embora ontem.",
+  "choices": [
+   "foram",
+   "foi",
+   "vão",
+   "fomos"
+  ],
+  "verb": "ir",
+  "tense": "past",
+  "person": "eles"
+ },
+ {
+  "id": "vb-querer-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "コーヒーがほしい",
+  "pt": "Eu {quero} um café.",
+  "choices": [
+   "quero",
+   "quer",
+   "querem",
+   "quis"
+  ],
+  "verb": "querer",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-querer-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "何が食べたい？",
+  "pt": "O que você {quer} comer?",
+  "ptSpoken": "O que cê {quer} comer?",
+  "choices": [
+   "quer",
+   "quero",
+   "querem",
+   "quis"
+  ],
+  "verb": "querer",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-querer-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らは日本に来たがってる",
+  "pt": "Eles {querem} visitar o Japão.",
+  "choices": [
+   "querem",
+   "quer",
+   "quero",
+   "quiseram"
+  ],
+  "verb": "querer",
+  "tense": "present",
+  "person": "eles"
+ },
+ {
+  "id": "vb-poder-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "手伝えるよ",
+  "pt": "Eu {posso} ajudar.",
+  "choices": [
+   "posso",
+   "pode",
+   "podem",
+   "pude"
+  ],
+  "verb": "poder",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-poder-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "窓を閉めてくれる？",
+  "pt": "Você {pode} fechar a janela?",
+  "ptSpoken": "Cê {pode} fechar a janela?",
+  "choices": [
+   "pode",
+   "posso",
+   "podem",
+   "pôde"
+  ],
+  "verb": "poder",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-poder-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "昨日は行けなかった",
+  "pt": "Ontem eu não {pude} ir.",
+  "note": "話し言葉では Não consegui ir. もよく使う",
+  "choices": [
+   "pude",
+   "posso",
+   "pôde",
+   "pode"
+  ],
+  "verb": "poder",
+  "tense": "past",
+  "person": "eu"
+ },
+ {
+  "id": "vb-fazer-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "晩ごはんは私が作る",
+  "pt": "Eu {faço} o jantar.",
+  "choices": [
+   "faço",
+   "faz",
+   "fazem",
+   "fiz"
+  ],
+  "verb": "fazer",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-fazer-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "週末はいつも何してるの？",
+  "pt": "O que você {faz} no fim de semana?",
+  "ptSpoken": "O que cê {faz} no fim de semana?",
+  "choices": [
+   "faz",
+   "faço",
+   "fazem",
+   "fez"
+  ],
+  "verb": "fazer",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-fazer-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "今日は何したの？",
+  "pt": "O que você {fez} hoje?",
+  "ptSpoken": "O que cê {fez} hoje?",
+  "choices": [
+   "fez",
+   "fiz",
+   "faz",
+   "fizeram"
+  ],
+  "verb": "fazer",
+  "tense": "past",
+  "person": "você"
+ },
+ {
+  "id": "vb-fazer-04",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "今夜は何する？",
+  "pt": "O que nós {vamos fazer} hoje à noite?",
+  "ptSpoken": "O que a gente {vai fazer} hoje à noite?",
+  "choices": [
+   "vamos fazer",
+   "vai fazer",
+   "fizemos",
+   "vão fazer"
+  ],
+  "verb": "fazer",
+  "tense": "future",
+  "person": "a gente"
+ },
+ {
+  "id": "vb-gostar-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "ブラジル音楽が好き",
+  "pt": "Eu {gosto} de música brasileira.",
+  "note": "gostar の後には de が必要",
+  "choices": [
+   "gosto",
+   "gosta",
+   "gostam",
+   "gostei"
+  ],
+  "verb": "gostar",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-gostar-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "気に入った？",
+  "pt": "Você {gostou}?",
+  "ptSpoken": "Cê {gostou}?",
+  "choices": [
+   "gostou",
+   "gostei",
+   "gosta",
+   "gostaram"
+  ],
+  "verb": "gostar",
+  "tense": "past",
+  "person": "você"
+ },
+ {
+  "id": "vb-gostar-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らはサッカーが好き",
+  "pt": "Eles {gostam} de futebol.",
+  "choices": [
+   "gostam",
+   "gosta",
+   "gosto",
+   "gostaram"
+  ],
+  "verb": "gostar",
+  "tense": "present",
+  "person": "eles"
+ },
+ {
+  "id": "vb-saber-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "わからない（知らない）",
+  "pt": "Eu não {sei}.",
+  "ptSpoken": "Não {sei}.",
+  "note": "「さあね」は Sei lá.",
+  "choices": [
+   "sei",
+   "sabe",
+   "sabem",
+   "soube"
+  ],
+  "verb": "saber",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-saber-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "サンバ踊れる？",
+  "pt": "Você {sabe} dançar samba?",
+  "ptSpoken": "Cê {sabe} dançar samba?",
+  "note": "saber + 原形 で「（技能として）〜できる」",
+  "choices": [
+   "sabe",
+   "sei",
+   "sabem",
+   "soube"
+  ],
+  "verb": "saber",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-vir-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "日本から来ました",
+  "pt": "Eu {vim} do Japão.",
+  "choices": [
+   "vim",
+   "veio",
+   "venho",
+   "vieram"
+  ],
+  "verb": "vir",
+  "tense": "past",
+  "person": "eu"
+ },
+ {
+  "id": "vb-vir-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "いつ日本に来るの？",
+  "pt": "Quando você {vai vir} ao Japão?",
+  "ptSpoken": "Quando cê {vem} pro Japão?",
+  "note": "話し言葉では現在形 vem で未来を言うことが多い",
+  "choices": [
+   "vai vir",
+   "vem",
+   "veio",
+   "vou vir"
+  ],
+  "verb": "vir",
+  "tense": "future",
+  "person": "você"
+ },
+ {
+  "id": "vb-vir-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らは昨日来た",
+  "pt": "Eles {vieram} ontem.",
+  "choices": [
+   "vieram",
+   "veio",
+   "vêm",
+   "vim"
+  ],
+  "verb": "vir",
+  "tense": "past",
+  "person": "eles"
+ },
+ {
+  "id": "vb-falar-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "ポルトガル語を少し話します",
+  "pt": "Eu {falo} um pouco de português.",
+  "choices": [
+   "falo",
+   "fala",
+   "falam",
+   "falei"
+  ],
+  "verb": "falar",
+  "tense": "present",
+  "person": "eu"
+ },
+ {
+  "id": "vb-falar-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "昨日あなたのお母さんと話したよ",
+  "pt": "Ontem eu {falei} com a sua mãe.",
+  "ptSpoken": "Ontem eu {falei} com sua mãe.",
+  "choices": [
+   "falei",
+   "falou",
+   "falo",
+   "falaram"
+  ],
+  "verb": "falar",
+  "tense": "past",
+  "person": "eu"
+ },
+ {
+  "id": "vb-falar-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "あとで話そう",
+  "pt": "Nós {vamos falar} depois.",
+  "ptSpoken": "A gente {vai falar} depois.",
+  "choices": [
+   "vamos falar",
+   "vai falar",
+   "falamos",
+   "vão falar"
+  ],
+  "verb": "falar",
+  "tense": "future",
+  "person": "a gente"
+ },
+ {
+  "id": "vb-comer-01",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "もう食べた",
+  "pt": "Eu já {comi}.",
+  "choices": [
+   "comi",
+   "comeu",
+   "como",
+   "comeram"
+  ],
+  "verb": "comer",
+  "tense": "past",
+  "person": "eu"
+ },
+ {
+  "id": "vb-comer-02",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "お肉は食べる？",
+  "pt": "Você {come} carne?",
+  "ptSpoken": "Cê {come} carne?",
+  "choices": [
+   "come",
+   "como",
+   "comem",
+   "comeu"
+  ],
+  "verb": "comer",
+  "tense": "present",
+  "person": "você"
+ },
+ {
+  "id": "vb-comer-03",
+  "category": "verb",
+  "topic": "verb",
+  "ja": "彼らはあとで食べる",
+  "pt": "Eles {vão comer} depois.",
+  "choices": [
+   "vão comer",
+   "vai comer",
+   "comeram",
+   "comem"
+  ],
+  "verb": "comer",
+  "tense": "future",
+  "person": "eles"
+ }
+]
