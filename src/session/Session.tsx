@@ -12,11 +12,10 @@ import { applyResult } from '../lib/srs';
 import { CloseIcon, SpeakerIcon } from '../Icons';
 import { PtText, speakable } from '../components/PtText';
 import { RateButtons } from '../RateButtons';
-import { buildPlan, listeningChoices, shuffle, type Plan } from './plan';
+import { buildPlan, listeningChoices, shuffle } from './plan';
 import { Finish, type SessionStats } from './Finish';
 import { isRecordingSupported } from '../lib/recorder';
 import { RecordPanel } from '../components/RecordPanel';
-import { recordedIds } from '../lib/recordings';
 import { memoAsPhrase, memos } from '../data/memos';
 import { sessionActive } from '../lib/appState';
 
@@ -25,9 +24,10 @@ const TIME_LIMIT_SEC = 10 * 60;
 /** 同じ回の出し直しは2回まで（終わらなくなるのを防ぐ） */
 const MAX_REPEAT = 2;
 
-type Phase = 'review' | 'new' | 'listen' | 'compare';
+type Phase = 'review' | 'new' | 'listen';
 interface Task {
-  kind: 'speak' | 'verb' | 'listen' | 'compare';
+  /** intro = 新しいフレーズを初めて見る（答えと音声を最初から出す。評価はしない） */
+  kind: 'intro' | 'speak' | 'verb' | 'listen';
   id: string;
   phase: Phase;
   repeat: number;
@@ -52,12 +52,19 @@ const PHASE_LABEL: Record<Phase, string> = {
   review: '復習',
   new: '新しいフレーズ',
   listen: '聞き取り',
-  compare: '発音（録音して聞き比べ）',
 };
-/** 録音の聞き比べは2問（第2段階） */
-const COMPARE_COUNT = 2;
 
-export function Session({ onExit }: { onExit: () => void }) {
+/** 今日1度でも間違えた項目（出し直しで正解したものも含む） */
+export function missedToday(todayStr: string): string[] {
+  return [...progress.value.values()].filter((p) => p.lastWrongOn === todayStr).map((p) => p.itemId);
+}
+
+/**
+ * mode='retry'：完了後の「今日間違えたものをもう一度」。その日に間違えたものだけを出し、
+ * 段階・日ごとの記録には一切反映しない（練習だけ）。
+ */
+export function Session({ onExit, mode = 'normal' }: { onExit: () => void; mode?: 'normal' | 'retry' }) {
+  const retry = mode === 'retry';
   const todayStr = useMemo(today, []);
   // 組み込み教材＋訳済みのメモ（メモは id が memo: で始まる）
   const byId = useMemo(
@@ -74,6 +81,16 @@ export function Session({ onExit }: { onExit: () => void }) {
 
   // 開始時に1回だけメニューを組む
   const [queue, setQueue] = useState<Task[]>(() => {
+    if (retry) {
+      return missedToday(todayStr)
+        .filter((id) => byId.has(id))
+        .map((id): Task => {
+          const p = byId.get(id)!;
+          return p.category === 'verb'
+            ? { kind: 'verb', id, phase: 'review', repeat: 0, choices: shuffle(p.choices ?? []) }
+            : { kind: 'speak', id, phase: 'review', repeat: 0 };
+        });
+    }
     const plan = buildPlan({
       phrases: phrases.value,
       progress: progress.value,
@@ -87,9 +104,12 @@ export function Session({ onExit }: { onExit: () => void }) {
       if (p.category === 'verb') return { kind: 'verb', id, phase, repeat: 0, choices: shuffle(p.choices ?? []) };
       return { kind: 'speak', id, phase, repeat: 0 };
     };
+    // 新しいフレーズは、まず答えと音声を見せて（intro）、思い出せるかは聞き取りのあとで確かめる。
+    // 見た直後に思い出させても記憶の確認にならないため、間に聞き取りを挟む
+    const fresh = plan.fresh.filter((id) => byId.has(id));
     return [
       ...plan.review.map((id) => toTask(id, 'review')),
-      ...plan.fresh.map((id) => toTask(id, 'new')),
+      ...fresh.map((id): Task => ({ kind: 'intro', id, phase: 'new', repeat: 0 })),
       ...plan.listening.map((id): Task => ({
         kind: 'listen',
         id,
@@ -97,7 +117,7 @@ export function Session({ onExit }: { onExit: () => void }) {
         repeat: 0,
         choices: listeningChoices(byId.get(id)!, phrases.value),
       })),
-      ...compareIds(plan, byId).map((id): Task => ({ kind: 'compare', id, phase: 'compare', repeat: 0 })),
+      ...shuffle(fresh).map((id) => toTask(id, 'new')),
     ].filter((t): t is Task => !!t);
   });
 
@@ -115,6 +135,11 @@ export function Session({ onExit }: { onExit: () => void }) {
   });
   /** この回で評価済みの項目（聞き取りで二重に段階を上げないため） */
   const rated = useRef(new Set<string>());
+  /** この回で「言えなかった」・不正解だった項目（終了画面で聞き直せるように） */
+  const [missed, setMissed] = useState<string[]>([]);
+  const addMissed = (id: string) => setMissed((m) => (m.includes(id) ? m : [...m, id]));
+  /** 今日すでに評価した項目か（この回で、または今日の前の回で）。そうなら段階を上げない */
+  const ratedToday = (id: string) => rated.current.has(id) || progress.value.get(id)?.lastRatedOn === todayStr;
 
   // 経過時間：画面が見えている間だけ数え、回答のたびに記録へ足す
   const elapsed = useRef(0);
@@ -127,6 +152,12 @@ export function Session({ onExit }: { onExit: () => void }) {
       lastTick.current = now;
     };
     sessionActive.value = true;
+    // 最初が新しいフレーズか聞き取りなら読み上げる（ホームの開始ボタンを押した直後なので、たいてい鳴る）
+    const first = queue[0];
+    if (first?.kind === 'intro' || first?.kind === 'listen') {
+      const p = byId.get(first.id);
+      if (p) speak(`${p.id}:0`, speakable(shownPt(p, settings.value.spokenMode)), settings.value.speechRate);
+    }
     const id = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
     return () => {
@@ -147,23 +178,45 @@ export function Session({ onExit }: { onExit: () => void }) {
 
   const task = queue[index];
   const item = task ? byId.get(task.id) : undefined;
+  // 進み具合：出し直し（もう一度）は分母に入れない。間違えてもゴールが遠ざからないように
+  const total = queue.filter((t) => t.repeat === 0).length;
+  const doneCount = queue.slice(0, index).filter((t) => t.repeat === 0).length;
+  const shownNum = Math.min(doneCount + (task?.repeat === 0 ? 1 : 0), total);
   const spokenMode = settings.value.spokenMode;
   const rate = settings.value.speechRate;
 
   const say = (p: ShownPhrase) => speak(`${p.id}:${index}`, speakable(shownPt(p, spokenMode)), rate);
 
+  /** 10分を過ぎたか（過ぎたら出し直しを足さない） */
+  const timeUp = useRef(false);
+
+  /** 最後まで（または10分の時間切れまで）やった → この日を「学習した日」として記録 */
+  const complete = (reason: 'done' | 'timeup') => {
+    if (!retry) addToLog(todayStr, { completed: 1 });
+    setFinished(reason);
+  };
+
   /** 次へ。ボタンを押した流れの中で呼ぶので、聞き取りの音声もここで鳴らせる */
-  const next = (q: Task[] = queue) => {
+  const next = (queueNow: Task[] = queue) => {
+    let q = queueNow;
     flushSeconds();
     stopSpeaking();
     setRevealed(false);
     setChosen(null);
     const n = index + 1;
-    if (n >= q.length) return setFinished('done');
-    if (elapsed.current >= TIME_LIMIT_SEC) return setFinished('timeup');
+    if (n >= q.length) return complete(timeUp.current ? 'timeup' : 'done');
+    if (elapsed.current >= TIME_LIMIT_SEC && !timeUp.current) {
+      // 10分を超えたら残りは明日へ。ただし新しいフレーズの「思い出す」だけは残す
+      // （残さないと、見ただけの新規が評価されず、翌日また「はじめて」から出直してしまう）
+      timeUp.current = true;
+      const recall = q.slice(n).filter((t) => t.phase === 'new' && t.kind !== 'intro' && t.repeat === 0);
+      if (!recall.length) return complete('timeup');
+      q = [...q.slice(0, n), ...recall];
+      setQueue(q);
+    }
     setIndex(n);
     const t = q[n];
-    if (t.kind === 'listen') {
+    if (t.kind === 'listen' || t.kind === 'intro') {
       const p = byId.get(t.id)!;
       speak(`${p.id}:${n}`, speakable(shownPt(p, spokenMode)), rate);
     }
@@ -171,13 +224,11 @@ export function Session({ onExit }: { onExit: () => void }) {
 
   /** 出し直しを、聞き取りより前（聞き取りなら一番最後）に入れる */
   const requeue = (t: Task): Task[] => {
-    const again = { ...t, repeat: t.repeat + 1 };
+    if (timeUp.current) return queue;
+    // 選択肢は並べ替え直す（位置を覚えて当てられないように）
+    const again = { ...t, repeat: t.repeat + 1, choices: t.choices ? shuffle(t.choices) : undefined };
     const q = [...queue];
-    if (t.kind === 'listen') {
-      // 聞き取りの出し直しは、録音の聞き比べより前に入れる
-      const firstCompare = q.findIndex((x, i) => i > index && x.kind === 'compare');
-      q.splice(firstCompare === -1 ? q.length : firstCompare, 0, again);
-    }
+    if (t.kind === 'listen') q.push(again);
     else {
       const firstListen = q.findIndex((x, i) => i > index && x.kind === 'listen');
       q.splice(firstListen === -1 ? q.length : firstListen, 0, again);
@@ -189,12 +240,15 @@ export function Session({ onExit }: { onExit: () => void }) {
   /** カード・動詞の評価を反映して保存 */
   const record = (result: ItemResult): Task[] => {
     const t = task!;
-    const applied = applyResult(progress.value.get(t.id), t.id, result, todayStr, t.repeat > 0);
-    saveProgress(applied.progress);
+    // この回ですでに評価した項目（聞き取りで間違えたものなど）は、出し直し扱いで段階を上げない
+    const again = t.repeat > 0 || ratedToday(t.id);
+    const applied = applyResult(progress.value.get(t.id), t.id, result, todayStr, again);
+    if (!retry) saveProgress(applied.progress); // 「もう一度」の練習では段階に反映しない
     rated.current.add(t.id);
+    if (result === 'bad') addMissed(t.id);
     const first = t.repeat === 0;
     if (first) {
-      addToLog(todayStr, t.phase === 'review' ? { reviewed: 1 } : { learned: 1 });
+      if (!retry) addToLog(todayStr, t.phase === 'review' ? { reviewed: 1 } : { learned: 1 });
       setStats((s) => ({
         ...s,
         reviewed: s.reviewed + (t.phase === 'review' ? 1 : 0),
@@ -219,16 +273,24 @@ export function Session({ onExit }: { onExit: () => void }) {
     const t = task!;
     const correct = c === item!.ja;
     setChosen(c);
+    if (!correct) addMissed(t.id);
     // 正答率は1回目の回答だけで数える（間違えたあとの出し直しは数えない）
     if (t.repeat === 0) {
       addToLog(todayStr, { listeningTotal: 1, listeningCorrect: correct ? 1 : 0 });
       setStats((s) => ({ ...s, listenTotal: s.listenTotal + 1, listenCorrect: s.listenCorrect + (correct ? 1 : 0) }));
     }
-    // 以前に学んだ項目で、この回でまだ評価していないものだけ段階に反映
-    if (t.repeat === 0 && progress.value.has(t.id) && !rated.current.has(t.id)) {
-      const applied = applyResult(progress.value.get(t.id), t.id, correct ? 'good' : 'bad', todayStr, false);
-      saveProgress(applied.progress);
-      rated.current.add(t.id);
+    if (t.repeat === 0) {
+      if (!correct) {
+        // 聞き取れなかったものは、今日の新規や未学習のものも含めて、明日の復習に入れる（段階1・期限は明日）
+        const applied = applyResult(progress.value.get(t.id), t.id, 'bad', todayStr, ratedToday(t.id));
+        saveProgress(applied.progress);
+        rated.current.add(t.id);
+      } else if (progress.value.has(t.id) && !ratedToday(t.id)) {
+        // 以前に学んだ項目で、この回でまだ評価していないものは、正解なら1段階上げる
+        const applied = applyResult(progress.value.get(t.id), t.id, 'good', todayStr, false);
+        saveProgress(applied.progress);
+        rated.current.add(t.id);
+      }
     }
   };
 
@@ -244,7 +306,14 @@ export function Session({ onExit }: { onExit: () => void }) {
   };
 
   if (finished || !task || !item) {
-    return <Finish stats={stats} reason={finished ?? 'done'} onClose={onExit} />;
+    return (
+      <Finish
+        stats={stats}
+        reason={finished ?? 'done'}
+        onClose={onExit}
+        missed={missed.map((id) => byId.get(id)).filter((p): p is ShownPhrase => !!p)}
+      />
+    );
   }
 
   return (
@@ -257,24 +326,31 @@ export function Session({ onExit }: { onExit: () => void }) {
           class="progress-bar"
           role="progressbar"
           aria-valuemin={0}
-          aria-valuemax={queue.length}
-          aria-valuenow={index}
+          aria-valuemax={total}
+          aria-valuenow={doneCount}
           aria-label="進み具合"
         >
-          <div style={{ width: `${(index / queue.length) * 100}%` }} />
+          <div style={{ width: `${(doneCount / Math.max(total, 1)) * 100}%` }} />
         </div>
         <span class="progress-num">
-          {index + 1}/{queue.length}
+          {task.repeat > 0 ? `もう一度 残り${queue.length - index}` : `${shownNum}/${total}`}
         </span>
       </header>
 
       <div class="session-body" key={index}>
         <p class="phase">
-          {PHASE_LABEL[task.phase]}
+          {retry
+            ? '今日間違えたもの'
+            : task.kind === 'intro'
+              ? '新しいフレーズ（はじめて）'
+              : task.phase === 'new'
+                ? '新しいフレーズ（思い出す）'
+                : PHASE_LABEL[task.phase]}
           {item.fromMemo && <span class="tag">メモから</span>}
           {task.repeat > 0 && <span class="tag">もう一度</span>}
         </p>
 
+        {task.kind === 'intro' && <IntroCard p={item} spokenMode={spokenMode} onPlay={() => say(item)} onNext={() => next()} />}
         {task.kind === 'speak' && (
           <SpeakCard
             p={item}
@@ -299,9 +375,6 @@ export function Session({ onExit }: { onExit: () => void }) {
             onNext={() => next(record(chosen && verbAnswers(item, spokenMode).includes(chosen) ? 'good' : 'bad'))}
           />
         )}
-        {task.kind === 'compare' && (
-          <CompareCard p={item} spokenMode={spokenMode} onNext={() => next()} />
-        )}
         {task.kind === 'listen' && (
           <ListenCard
             p={item}
@@ -315,6 +388,44 @@ export function Session({ onExit }: { onExit: () => void }) {
         )}
       </div>
     </div>
+  );
+}
+
+/* ---------- 新しいフレーズを初めて見る：答えと音声を最初から出し、まねして言う ---------- */
+function IntroCard(props: { p: ShownPhrase; spokenMode: boolean; onPlay: () => void; onNext: () => void }) {
+  const { p, spokenMode } = props;
+  const text = shownPt(p, spokenMode);
+  const other = spokenMode ? (p.ptSpoken ? p.pt : null) : p.ptSpoken;
+  return (
+    <>
+      <div class="study-card">
+        <p class="ja prompt">{p.ja}</p>
+        <div class="answer">
+          <p class="pt big">
+            <PtText text={text} />
+          </p>
+          {spokenMode && p.ptSpoken && <span class="chip">話し言葉</span>}
+          {other && (
+            <p class="other-form">
+              {spokenMode ? '教科書の形：' : '話し言葉：'}
+              <PtText text={other} />
+            </p>
+          )}
+          {p.note && <p class="note-line">{p.note}</p>}
+          <button class="btn-secondary listen-again" onClick={props.onPlay}>
+            <SpeakerIcon width="22" height="22" />
+            もう一度聞く
+          </button>
+          <OptionalRecord p={p} text={text} />
+        </div>
+        <p class="hint-line">音声をまねして、声に出して言ってみよう。このあと思い出せるか確かめます</p>
+      </div>
+      <div class="session-actions">
+        <button class="btn-primary wide" onClick={props.onNext}>
+          まねして言った → 次へ
+        </button>
+      </div>
+    </>
   );
 }
 
@@ -384,6 +495,7 @@ function SpeakCard(props: {
               <SpeakerIcon width="22" height="22" />
               もう一度聞く
             </button>
+            <OptionalRecord p={p} text={text} />
           </div>
         )}
       </div>
@@ -533,39 +645,17 @@ function ListenCard(props: {
   );
 }
 
-/** 聞き比べに使う項目：今日の復習・新規の「話す」カード（動詞以外）から2つ。足りなければ聞き取りの項目 */
-function compareIds(plan: Plan, byId: Map<string, ShownPhrase>): string[] {
-  if (!isRecordingSupported()) return [];
-  const ok = (id: string) => {
-    const p = byId.get(id);
-    return !!p && p.category !== 'verb';
-  };
-  const pool = [...shuffle([...plan.review, ...plan.fresh].filter(ok)), ...plan.listening.filter(ok)];
-  return [...new Set(pool)].slice(0, COMPARE_COUNT);
-}
-
-/* ---------- 形式4：録音して、お手本と聞き比べる ---------- */
-function CompareCard(props: { p: ShownPhrase; spokenMode: boolean; onNext: () => void }) {
-  const { p } = props;
-  const text = shownPt(p, props.spokenMode);
-  const [done, setDone] = useState(recordedIds.value.has(p.id));
-  return (
-    <>
-      <div class="study-card">
-        <p class="ja prompt">{p.ja}</p>
-        <p class="pt big">
-          <PtText text={text} />
-        </p>
-        <p class="hint-line">「お手本」を聞いて、まねして録音。「自分の声」で聞き比べよう</p>
-        <div style={{ marginTop: 16 }}>
-          <RecordPanel itemId={p.id} modelText={speakable(text)} compact onRecorded={() => setDone(true)} />
-        </div>
-      </div>
-      <div class="session-actions">
-        <button class={done ? 'btn-primary wide' : 'btn-secondary'} onClick={props.onNext}>
-          {done ? '次へ' : 'スキップ'}
-        </button>
-      </div>
-    </>
+/** 答えの下の録音（任意）。押したときだけ開くので、マイクを使えない場所でも邪魔にならない */
+function OptionalRecord({ p, text }: { p: ShownPhrase; text: string }) {
+  const [open, setOpen] = useState(false);
+  if (!isRecordingSupported()) return null;
+  return open ? (
+    <div class="optional-record" onPointerDown={(e) => e.stopPropagation()}>
+      <RecordPanel itemId={p.id} modelText={speakable(text)} compact />
+    </div>
+  ) : (
+    <button class="btn-text small" onClick={() => setOpen(true)}>
+      録音してお手本と聞き比べる
+    </button>
   );
 }

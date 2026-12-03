@@ -50,7 +50,7 @@ describe('applyResult（SPECの復習の間隔）', () => {
 });
 
 describe('streakOn（連続日数）', () => {
-  const log = (date: string) => ({ ...emptyLog(date), reviewed: 1 });
+  const log = (date: string) => ({ ...emptyLog(date), reviewed: 1, completed: 1 });
   it('今日まで3日連続', () => {
     const m = new Map(['2026-11-30', '2026-12-01', '2026-12-02'].map((d) => [d, log(d)]));
     expect(streakOn(T, m)).toBe(3);
@@ -62,5 +62,34 @@ describe('streakOn（連続日数）', () => {
   it('一昨日で止まっていたら0', () => {
     const m = new Map([['2026-11-30', log('2026-11-30')]]);
     expect(streakOn(T, m)).toBe(0);
+  });
+});
+
+describe('isStudyDay（完了判定）', () => {
+  it('今日の10分を最後までやった日だけ数える', async () => {
+    const { isStudyDay } = await import('../src/lib/progress');
+    expect(isStudyDay({ ...emptyLog('2026-12-02'), reviewed: 1, completed: 0 })).toBe(false);
+    expect(isStudyDay({ ...emptyLog('2026-12-02'), listeningTotal: 10, completed: 0 })).toBe(false);
+    expect(isStudyDay({ ...emptyLog('2026-12-02'), completed: 1 })).toBe(true);
+  });
+  it('completed のない古い記録は、何か答えていれば数える', async () => {
+    const { isStudyDay } = await import('../src/lib/progress');
+    const old = { date: '2026-11-30', seconds: 0, reviewed: 3, learned: 0, listeningCorrect: 0, listeningTotal: 0 };
+    expect(isStudyDay(old)).toBe(true);
+  });
+});
+
+describe('lastRatedOn（同じ日の再挑戦で段階を上げない）', () => {
+  it('評価した日を記録する', () => {
+    expect(applyResult(undefined, 'x', 'good', T, false).progress.lastRatedOn).toBe(T);
+  });
+});
+
+describe('lastWrongOn（今日1度でも間違えたか）', () => {
+  it('間違えた日を残し、そのあと正解しても消えない', () => {
+    const bad = applyResult(undefined, 'x', 'bad', T, false).progress;
+    expect(bad.lastWrongOn).toBe(T);
+    const good = applyResult(bad, 'x', 'good', T, true).progress;
+    expect(good.lastWrongOn).toBe(T);
   });
 });

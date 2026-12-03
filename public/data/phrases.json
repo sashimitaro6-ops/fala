@@ -1,5 +1,106 @@
 [
  {
+  "id": "sc-greetings-01",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "こんにちは／やあ",
+  "pt": "Oi!",
+  "note": "一日中使える気軽なあいさつ。家族にもこれでOK"
+ },
+ {
+  "id": "sc-greetings-02",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "元気？",
+  "pt": "Tudo bem?",
+  "note": "「Tudo bom?」も同じ意味。あいさつ代わりに使う"
+ },
+ {
+  "id": "sc-greetings-03",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "元気だよ、あなたは？",
+  "pt": "Tudo bem, e você?",
+  "ptSpoken": "Tudo, e você?",
+  "note": "話し言葉では「Tudo」だけで答えることも多い"
+ },
+ {
+  "id": "sc-greetings-04",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "おはよう（ございます）",
+  "pt": "Bom dia!"
+ },
+ {
+  "id": "sc-greetings-05",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "こんにちは（午後）",
+  "pt": "Boa tarde!"
+ },
+ {
+  "id": "sc-greetings-06",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "こんばんは／おやすみなさい",
+  "pt": "Boa noite!",
+  "note": "夜の「こんばんは」と寝る前の「おやすみ」の両方に使う"
+ },
+ {
+  "id": "sc-greetings-07",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "私の名前は…です",
+  "pt": "Meu nome é…",
+  "ptSpoken": "Eu sou o…",
+  "note": "「…」に自分の名前を入れて言う"
+ },
+ {
+  "id": "sc-greetings-08",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "お名前は？",
+  "pt": "Qual é o seu nome?",
+  "ptSpoken": "Como cê se chama?"
+ },
+ {
+  "id": "sc-greetings-09",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "はじめまして、よろしくお願いします",
+  "pt": "Muito prazer em conhecer você.",
+  "ptSpoken": "Prazer!",
+  "note": "「よろしく」にぴったりの言葉はなく、Prazer! がいちばん近い"
+ },
+ {
+  "id": "sc-greetings-10",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "すみません（呼びかけ・前を通るとき）",
+  "pt": "Com licença."
+ },
+ {
+  "id": "sc-greetings-11",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "久しぶり！",
+  "pt": "Quanto tempo!"
+ },
+ {
+  "id": "sc-greetings-12",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "会えてうれしい！（再会したとき）",
+  "pt": "Que bom te ver!"
+ },
+ {
+  "id": "sc-greetings-13",
+  "category": "scene",
+  "topic": "greetings",
+  "ja": "また明日",
+  "pt": "Até amanhã!"
+ },
+ {
   "id": "sc-meal-01",
   "category": "scene",
   "topic": "meal",

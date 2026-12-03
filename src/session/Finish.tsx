@@ -1,6 +1,11 @@
 // 終了画面：今日覚えた数・正答率・連続日数。連続7・30・100日でバッジ。緑と黄の紙吹雪。
 import { useMemo } from 'preact/hooks';
 import { streak } from '../lib/progress';
+import { shownPt, type ShownPhrase } from '../data/phrases';
+import { settings } from '../lib/settings';
+import { speak, speakingId } from '../lib/speech';
+import { SpeakerIcon, StopIcon } from '../Icons';
+import { PtText, speakable } from '../components/PtText';
 
 export interface SessionStats {
   reviewed: number;
@@ -13,7 +18,13 @@ export interface SessionStats {
 
 const BADGES: Record<number, string> = { 7: '1週間', 30: '1か月', 100: '100日' };
 
-export function Finish(props: { stats: SessionStats; reason: 'done' | 'quit' | 'timeup'; onClose: () => void }) {
+export function Finish(props: {
+  stats: SessionStats;
+  reason: 'done' | 'quit' | 'timeup';
+  onClose: () => void;
+  /** 今日言えなかった・間違えたフレーズ */
+  missed: ShownPhrase[];
+}) {
   const { stats, reason } = props;
   const days = streak.value;
   const badge = BADGES[days];
@@ -42,7 +53,7 @@ export function Finish(props: { stats: SessionStats; reason: 'done' | 'quit' | '
 
         <dl class="stat-grid">
           <div class="stat">
-            <dt>今日覚えた数</dt>
+            <dt>新しく見た数</dt>
             <dd>{stats.learned}</dd>
           </div>
           <div class="stat">
@@ -61,6 +72,37 @@ export function Finish(props: { stats: SessionStats; reason: 'done' | 'quit' | '
             </dd>
           </div>
         </dl>
+
+        {props.missed.length > 0 && (
+          <section class="missed">
+            <h2 class="section-title">今日言えなかったフレーズ</h2>
+            <ul class="phrase-list">
+              {props.missed.map((p) => {
+                const text = shownPt(p, settings.value.spokenMode);
+                const id = `missed-${p.id}`;
+                const playing = speakingId.value === id;
+                return (
+                  <li key={p.id} class="phrase-row">
+                    <div class="row-main">
+                      <span class="ja">{p.ja}</span>
+                      <span class="pt">
+                        <PtText text={text} />
+                      </span>
+                    </div>
+                    <button
+                      class={`play ${playing ? 'on' : ''}`}
+                      aria-label={playing ? '止める' : '読み上げる'}
+                      onClick={() => speak(id, speakable(text), settings.value.speechRate)}
+                    >
+                      {playing ? <StopIcon /> : <SpeakerIcon />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="hint">ここにあるフレーズは、明日の復習にもう一度出ます。</p>
+          </section>
+        )}
       </div>
       <div class="session-actions">
         <button class="btn-primary wide" onClick={props.onClose}>

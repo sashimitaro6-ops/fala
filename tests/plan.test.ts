@@ -13,20 +13,39 @@ const prog = (itemId: string, due: string, stage = 2): Progress => ({
 const base = { phrases, todayStr: T, newPerDay: 5, todayLog: undefined, random: () => 0.3 };
 
 describe('buildPlan', () => {
-  it('初日：復習0・新規5（その日の分類）・聞き取り6', () => {
+  it('最初は挨拶・自己紹介から。全部学んだら日替わりの分類へ', () => {
+    const first = buildPlan({ ...base, progress: new Map() });
+    expect(first.fresh.every((id) => phrases.find((p) => p.id === id)!.topic === 'greetings')).toBe(true);
+    const greetDone = new Map(
+      phrases.filter((p) => p.topic === 'greetings').map((p) => [p.id, prog(p.id, '2026-12-20')] as [string, Progress]),
+    );
+    const plan = buildPlan({ ...base, progress: greetDone });
+    const cat = NEW_ROTATION[dayNumber(T) % 4];
+    expect(plan.fresh).toHaveLength(5);
+    expect(plan.fresh.every((id) => phrases.find((p) => p.id === id)!.category === cat)).toBe(true);
+  });
+
+  it('初日：復習0・新規5・聞き取りは今日見る新規だけ', () => {
     const plan = buildPlan({ ...base, progress: new Map() });
     expect(plan.review).toHaveLength(0);
     expect(plan.fresh).toHaveLength(5);
-    const cat = NEW_ROTATION[dayNumber(T) % 4];
-    expect(plan.fresh.every((id) => phrases.find((p) => p.id === id)!.category === cat)).toBe(true);
+    // 習っていない文は聞き取りに出さない
+    expect(plan.listening.every((id) => plan.fresh.includes(id))).toBe(true);
+  });
+
+  it('聞き取りは一度見た文（学習済み＋今日の分）だけ。最大6問', () => {
+    const m = new Map<string, Progress>();
+    phrases.filter((p) => p.category === 'scene').slice(0, 10).forEach((p) => m.set(p.id, prog(p.id, '2026-12-20')));
+    const plan = buildPlan({ ...base, progress: m });
     expect(plan.listening).toHaveLength(6);
+    expect(plan.listening.every((id) => m.has(id) || plan.fresh.includes(id) || plan.review.includes(id))).toBe(true);
   });
 
   it('新規の分類は日替わりで 場面別→相づち→動詞→家族', () => {
     const cats = [0, 1, 2, 3].map((i) => {
       const d = new Date(2026, 11, 2 + i);
       const s = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      return buildPlan({ ...base, todayStr: s, progress: new Map() }).freshCategory;
+      return buildPlan({ ...base, todayStr: s, progress: new Map() }).freshCategory; // freshCategory は日替わりの分類
     });
     const start = NEW_ROTATION.indexOf(cats[0]);
     expect(cats).toEqual([0, 1, 2, 3].map((i) => NEW_ROTATION[(start + i) % 4]));

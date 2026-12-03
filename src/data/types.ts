@@ -12,6 +12,7 @@ export const CATEGORY_LABELS: Record<PhraseCategory, string> = {
 
 /** 場面別フレーズの話題 */
 export type SceneTopic =
+  | 'greetings' // 挨拶・自己紹介
   | 'meal' // 食事
   | 'family-gathering' // 家族の集まり
   | 'video-call' // ビデオ通話
@@ -31,6 +32,7 @@ export type OtherTopic =
 export type Topic = SceneTopic | OtherTopic;
 
 export const TOPIC_LABELS: Record<Topic, string> = {
+  greetings: '挨拶・自己紹介',
   meal: '食事',
   'family-gathering': '家族の集まり',
   'video-call': 'ビデオ通話',

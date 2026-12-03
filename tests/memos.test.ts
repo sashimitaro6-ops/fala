@@ -29,3 +29,25 @@ describe('memoAsPhrase', () => {
     expect(p.ptSpoken).toBeUndefined();
   });
 });
+
+describe('parseAiAnswer（AIの答えを2つの欄に分ける）', async () => {
+  const { parseAiAnswer } = await import('../src/data/memos');
+  it('指定した書式', () => {
+    expect(parseAiAnswer('教科書: Nós vamos ligar amanhã.\n話し言葉: A gente liga amanhã.')).toEqual({
+      pt: 'Nós vamos ligar amanhã.',
+      ptSpoken: 'A gente liga amanhã.',
+    });
+  });
+  it('全角コロン・箇条書き・太字でも読める', () => {
+    expect(parseAiAnswer('- **教科書**：Estou cansado.\n- **話し言葉**：Tô cansado.')).toEqual({
+      pt: 'Estou cansado.',
+      ptSpoken: 'Tô cansado.',
+    });
+  });
+  it('話し言葉が同じなら空にする', () => {
+    expect(parseAiAnswer('教科書: Obrigado!\n話し言葉: Obrigado!')).toEqual({ pt: 'Obrigado!', ptSpoken: '' });
+  });
+  it('書式がなければ1行目を教科書の形に', () => {
+    expect(parseAiAnswer('Volto logo.\nこれは「すぐ戻る」という意味です')).toEqual({ pt: 'Volto logo.', ptSpoken: '' });
+  });
+});

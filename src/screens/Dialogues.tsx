@@ -20,7 +20,7 @@ export function DialogueList({ onBack, onOpen, topic }: { onBack: () => void; on
       <header class="page-head">
         <button class="back-btn" onClick={onBack}>
           <BackIcon width="22" height="22" />
-          ホーム
+          フレーズ帳
         </button>
       </header>
       <h1 class="screen-title">ミニ会話</h1>

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { memoAsPhrase, memos } from '../data/memos';
 import { phrases, shownPt, type ShownPhrase } from '../data/phrases';
 import { toDateStr, today } from '../lib/date';
-import { logs, progress, streak, usableCount } from '../lib/progress';
+import { isStudyDay, logs, progress, streak, usableCount } from '../lib/progress';
 import { settings } from '../lib/settings';
 import { speak, speakingId } from '../lib/speech';
 import { BackIcon, SpeakerIcon, StopIcon } from '../Icons';
@@ -13,7 +13,7 @@ const WEEK = ['日', '月', '火', '水', '木', '金', '土'];
 
 export function Log() {
   const allLogs = [...logs.value.values()];
-  const studiedDays = allLogs.filter((l) => l.reviewed + l.learned + l.listeningTotal > 0).length;
+  const studiedDays = allLogs.filter(isStudyDay).length;
   const minutes = Math.round(allLogs.reduce((s, l) => s + l.seconds, 0) / 60);
   const learning = progress.value.size;
 
@@ -76,8 +76,7 @@ function Calendar() {
   const monthDays = cells.filter((d) => d && active(d)).length;
 
   function active(d: string) {
-    const l = logs.value.get(d);
-    return !!l && l.reviewed + l.learned + l.listeningTotal > 0;
+    return isStudyDay(logs.value.get(d));
   }
 
   return (

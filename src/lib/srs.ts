@@ -42,6 +42,8 @@ export function applyResult(
       lastResult: result,
       correct: (prev?.correct ?? 0) + (result === 'good' ? 1 : 0),
       wrong: (prev?.wrong ?? 0) + (result === 'bad' ? 1 : 0),
+      lastRatedOn: todayStr,
+      lastWrongOn: result === 'bad' ? todayStr : prev?.lastWrongOn,
     },
     requeue: result === 'bad' || stage === 0,
   };

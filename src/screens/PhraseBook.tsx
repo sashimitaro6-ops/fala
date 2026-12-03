@@ -5,20 +5,23 @@ import { CATEGORY_LABELS, TOPIC_LABELS, type PhraseCategory } from '../data/type
 import { settings, updateSettings } from '../lib/settings';
 import { hasPtVoice, speak, speakingId } from '../lib/speech';
 import { normalize } from '../lib/text';
+import { expandQuery, matchesAny } from '../lib/searchAliases';
 import { CloseIcon, SearchIcon, SpeakerIcon, StopIcon } from '../Icons';
 import { PtText, speakable } from '../components/PtText';
 import { PhraseSheet } from '../components/PhraseSheet';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { numberToPt } from '../lib/ptNumbers';
+import { addMemo, memoAsPhrase, memos } from '../data/memos';
 
 const CATEGORIES: PhraseCategory[] = ['scene', 'aizuchi', 'family', 'verb', 'number'];
 const VERB_LABEL: Record<string, string> = { present: '現在', past: '過去', future: '未来' };
 
-export function PhraseBook({ onNumbers }: { onNumbers: () => void }) {
+export function PhraseBook({ onNumbers, onDialogues }: { onNumbers: () => void; onDialogues: () => void }) {
   const [category, setCategory] = useState<PhraseCategory>('scene');
   const [sub, setSub] = useState<string | null>(null); // 話題（動詞は動詞名）
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  const [added, setAdded] = useState<string | null>(null);
 
   const all = phrases.value;
   const spoken = settings.value.spokenMode;
@@ -37,19 +40,32 @@ export function PhraseBook({ onNumbers }: { onNumbers: () => void }) {
   // 検索中は全分類から探す
   const list = useMemo(() => {
     if (q) {
-      return all.filter((p) =>
-        [p.ja, p.pt, p.ptSpoken ?? '', p.note ?? ''].some((s) => normalize(s).includes(q)),
+      // 自分で訳したメモも探す（先頭に出す）
+      const mine = memos.value.filter((m) => m.status === 'translated').map(memoAsPhrase);
+      // 表記ゆれ・言い換え（美味しい／おいしい、電話→ビデオ通話）と、話題名（食事・ビデオ通話など）でも探す
+      const terms = expandQuery(query);
+      return [...mine, ...all].filter((p) =>
+        matchesAny(
+          [p.ja, p.pt, p.ptSpoken ?? '', p.note ?? '', TOPIC_LABELS[p.topic as keyof typeof TOPIC_LABELS] ?? ''],
+          terms,
+        ),
       );
     }
     return sub ? inCategory.filter((p) => subKey(p) === sub) : inCategory;
-  }, [all, inCategory, sub, q]);
+  }, [all, inCategory, sub, q, memos.value]);
 
   const open = openId ? all.find((p) => p.id === openId) : undefined;
 
   return (
     <div class="book">
       <div class="book-head">
-        <h1 class="screen-title">フレーズ帳</h1>
+        <div class="title-row">
+          <h1 class="screen-title">フレーズ帳</h1>
+          {/* ミニ会話はここから（分類チップの端だと画面外で見えないため） */}
+          <button class="btn-secondary add-btn" onClick={onDialogues}>
+            ミニ会話 →
+          </button>
+        </div>
         <div class="search">
           <SearchIcon width="20" height="20" />
           <input
@@ -86,6 +102,7 @@ export function PhraseBook({ onNumbers }: { onNumbers: () => void }) {
                   {c !== 'number' && <span class="n">{counts.get(c) ?? 0}</span>}
                 </button>
               ))}
+
             </div>
             {subs.length > 1 && (
               <div class="chips small" aria-label="話題">
@@ -129,6 +146,22 @@ export function PhraseBook({ onNumbers }: { onNumbers: () => void }) {
         <div class="card empty">
           <p>見つかりませんでした。</p>
           <p class="sub">アクセント記号なし（voce など）でも探せます。</p>
+          {/[\u3040-\u30ff\u4e00-\u9fff]/.test(query) && (
+            <>
+              <button
+                class="btn-secondary"
+                style={{ marginTop: 12 }}
+                disabled={added === query.trim()}
+                onClick={async () => {
+                  await addMemo(query.trim(), '');
+                  setAdded(query.trim());
+                }}
+              >
+                {added === query.trim() ? '✓ メモに追加しました' : `「${query.trim()}」を言えなかったメモに追加`}
+              </button>
+              {added === query.trim() && <p class="sub">メモタブでポルトガル語を付けると、復習に入ります。</p>}
+            </>
+          )}
         </div>
       ) : (
         <ul class="phrase-list">
@@ -137,7 +170,11 @@ export function PhraseBook({ onNumbers }: { onNumbers: () => void }) {
             const playing = speakingId.value === p.id;
             return (
               <li key={p.id} class="phrase-row">
-                <button class="row-main" onClick={() => setOpenId(p.id)}>
+                <button
+                  class="row-main"
+                  onClick={() => !p.fromMemo && setOpenId(p.id)}
+                  aria-disabled={p.fromMemo ? 'true' : undefined}
+                >
                   <span class="ja">{p.ja}</span>
                   <span class="pt">
                     <PtText text={text} />
@@ -150,6 +187,7 @@ export function PhraseBook({ onNumbers }: { onNumbers: () => void }) {
                       </span>
                     )}
                     {p.edited && <span class="tag">編集済み</span>}
+                    {p.fromMemo && <span class="tag">自分のメモ（編集はメモタブで）</span>}
                   </span>
                 </button>
                 <button

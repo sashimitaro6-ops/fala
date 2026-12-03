@@ -49,18 +49,27 @@ export function buildPlan(opts: {
   const freshCategory = NEW_ROTATION[rot];
   let freshWanted = due.length > OVERDUE_LIMIT ? 0 : Math.max(0, newPerDay - (todayLog?.learned ?? 0));
   const fresh: string[] = [];
+  // 挨拶・自己紹介は、まだ学んでいないものがあれば最初に出す（家族と会って最初に言う言葉なので）
+  for (const p of phrases) {
+    if (freshWanted === 0) break;
+    if (p.topic === 'greetings' && !progress.has(p.id)) {
+      fresh.push(p.id);
+      freshWanted--;
+    }
+  }
   for (let i = 0; i < NEW_ROTATION.length && freshWanted > 0; i++) {
     const cat = NEW_ROTATION[(rot + i) % NEW_ROTATION.length];
     for (const p of phrases) {
       if (freshWanted === 0) break;
-      if (p.category === cat && !progress.has(p.id)) {
+      if (p.category === cat && !progress.has(p.id) && !fresh.includes(p.id)) {
         fresh.push(p.id);
         freshWanted--;
       }
     }
   }
 
-  // ③聞き取り：以前に学んだもの（今日の復習・新規以外）を優先。足りなければ今日の分、さらに未学習の場面別・相づち
+  // ③聞き取り：一度見たものだけを出す（習っていない文を勘で答えさせない）。
+  // 以前に学んだもの（今日の復習・新規以外）を優先し、足りなければ今日の復習・新規から
   const used = new Set([...review, ...fresh]);
   const listenable = (p: Phrase) => p.category !== 'verb' && p.category !== 'number';
   const learned = shuffle(
@@ -74,13 +83,7 @@ export function buildPlan(opts: {
     }),
     random,
   );
-  const others = shuffle(
-    phrases
-      .filter((p) => (p.category === 'scene' || p.category === 'aizuchi') && !progress.has(p.id) && !used.has(p.id))
-      .map((p) => p.id),
-    random,
-  );
-  const listening = [...new Set([...learned, ...todays, ...others])].slice(0, LISTENING_COUNT);
+  const listening = [...new Set([...learned, ...todays])].slice(0, LISTENING_COUNT);
 
   return { review, fresh, listening, dueCount: due.length, freshCategory };
 }
@@ -94,7 +97,7 @@ export function shuffle<T>(arr: T[], random: () => number = Math.random): T[] {
   return a;
 }
 
-/** 聞き取りの4択：正解＋同じ分類から日本語が違うもの3つ */
+/** 聞き取りの4択：正解＋同じ分類から日本語が違うもの3つ（誤答の選択肢は未学習の文でもよい） */
 export function listeningChoices(answer: Phrase, phrases: Phrase[], random: () => number = Math.random): string[] {
   const pool = shuffle(
     phrases.filter((p) => p.id !== answer.id && p.category === answer.category && p.ja !== answer.ja),

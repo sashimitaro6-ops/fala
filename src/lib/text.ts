@@ -5,5 +5,7 @@ export function normalize(s: string): string {
     .replace(/[̀-ͯ]/g, '')
     .replace(/[{}]/g, '')
     .toLowerCase()
-    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    // 記号と空白は無視する（？ ！ 、 。 ・ ／ 「」 など）
+    .replace(/[\s「」『』（）()？?！!、。・／/,.:：…〜~]/g, '');
 }

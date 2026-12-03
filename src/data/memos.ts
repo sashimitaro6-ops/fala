@@ -101,12 +101,32 @@ export function memoAsPhrase(m: UserPhrase): ShownPhrase {
 export function translateLinks(ja: string): { label: string; url: string }[] {
   const q = encodeURIComponent(ja);
   const prompt = encodeURIComponent(
-    `次の日本語を、ブラジルの家族や恋人との日常会話で自然なブラジル・ポルトガル語にしてください。` +
-      `教科書的な形と、実際の話し言葉（a gente、tá、cê など）が違う場合は両方教えてください。\n\n「${ja}」`,
+    `次の日本語を、ブラジルの家族や恋人との日常会話で自然なブラジル・ポルトガル語にしてください。\n` +
+      `アプリに貼り付けるので、説明は付けず、次の2行の書式だけで答えてください（話し言葉が教科書の形と同じなら同じ文を書く）。\n` +
+      `教科書: （ポルトガル語）\n話し言葉: （a gente・tá・cê などを使った実際の言い方）\n\n「${ja}」`,
   );
   return [
     { label: 'Google翻訳', url: `https://translate.google.com/?sl=ja&tl=pt&text=${q}&op=translate` },
     { label: 'DeepL', url: `https://www.deepl.com/translator#ja/pt-BR/${q}` },
     { label: 'Claudeに聞く', url: `https://claude.ai/new?q=${prompt}` },
   ];
+}
+
+/**
+ * AIの答えを「教科書」「話し言葉」に分ける。
+ * 「教科書: …」「話し言葉: …」の行があればそれぞれへ。なければ最初の1行を教科書の形に入れる。
+ */
+export function parseAiAnswer(text: string): { pt: string; ptSpoken: string } {
+  const lines = text
+    .split(/\r?\n/)
+    .map((l) => l.trim().replace(/^[-*•]\s*/, '').replace(/\*\*/g, ''))
+    .filter(Boolean);
+  const pick = (label: RegExp) => {
+    const line = lines.find((l) => label.test(l));
+    return line ? line.replace(label, '').trim().replace(/^["「“]|["」”]$/g, '') : '';
+  };
+  const pt = pick(/^(教科書(の形)?|標準)\s*[:：]\s*/);
+  const spoken = pick(/^(話し言葉|口語)\s*[:：]\s*/);
+  if (pt || spoken) return { pt: pt || spoken, ptSpoken: spoken && spoken !== pt ? spoken : '' };
+  return { pt: (lines[0] ?? '').replace(/^["「“]|["」”]$/g, ''), ptSpoken: '' };
 }

@@ -29,6 +29,10 @@ export interface Progress {
   lastResult: ItemResult;
   correct: number;
   wrong: number;
+  /** 最後に評価した日（YYYY-MM-DD）。同じ日の再挑戦で段階を上げないために使う。古い記録にはない */
+  lastRatedOn?: string;
+  /** 最後に「言えなかった・不正解」だった日。その日に1度でも間違えたかを見る（出し直しで正解しても残る） */
+  lastWrongOn?: string;
 }
 
 export interface Recording {
@@ -44,6 +48,8 @@ export interface DailyLog {
   learned: number;
   listeningCorrect: number;
   listeningTotal: number;
+  /** その日に「今日の10分」を最後まで（または10分の時間切れまで）やった回数。古い記録にはない */
+  completed?: number;
 }
 
 export type SpeechRate = 0.6 | 0.8 | 1.0;
